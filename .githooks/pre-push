@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) 2026 Hussein Elsayed. All rights reserved.
+# Copyright (c) 2026 Hussein Elsayed. MIT License.
 # Nobody pushes straight to main or develop; they move only by merged pull requests.
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$remote_ref" in

@@ -12,4 +12,4 @@ Preview locally: `npx serve -l 3062`, then open http://127.0.0.1:3062
 
 Branches: work on a feature branch, open a PR into `develop`. Never commit to `main` or `develop` directly.
 
-(c) 2026 Hussein Elsayed. All rights reserved.
+(c) 2026 Hussein Elsayed. MIT License, see LICENSE.
