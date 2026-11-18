@@ -17,4 +17,4 @@ reference or depend on any other project, product, company or personal system of
 - Check for secrets before every commit. Keep `.env` files out of git.
 - Preview locally with `npx serve -l 3062`, open http://127.0.0.1:3062, and look at the page before calling a change done.
 
-(c) 2026 Hussein Elsayed. All rights reserved.
+License: see the LICENSE file.
