@@ -1,0 +1,1778 @@
+<!doctype html>
+<!-- LAUNCH SWITCH: delete data-mode="sample" below and the robots line. That hides the preview bar,
+     the phase 2 link and the "to confirm" list, and makes the party form send real requests. -->
+<html lang="en" data-mode="sample">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3622">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Marietta Indoor Sports">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Marietta Indoor Sports | Indoor soccer, batting cages and parties in Marietta, GA</title>
+<meta name="description" content="Indoor soccer field, pitching tunnels, adult and youth leagues and kids birthday parties on Cobb Parkway in Marietta, GA. Book online any time.">
+<link rel="icon" href="assets/mis-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,900;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --turf: #0f5132;
+    --turf-2: #157347;
+    --turf-dark: #0a3622;
+    --lime: #c6f432;
+    --ink: #10181a;
+    --muted: #55626a;
+    --paper: #f5f7f4;
+    --card: #ffffff;
+    --line: #dfe5df;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: Archivo, Inter, sans-serif; line-height: 1.1; margin: 0; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+  html:not([data-mode="sample"]) .sample-only { display: none !important; }
+  .sample-bar {
+    background: #1d2327; color: #e8ecef; font-size: 13px; text-align: center;
+    padding: 8px 16px;
+  }
+  .sample-bar strong { color: var(--lime); }
+  .sample-bar a { color: var(--lime); }
+
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(10, 54, 34, 0.96); color: #fff;
+    backdrop-filter: blur(6px);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .logo { font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: 0.02em; text-decoration: none; font-size: 18px; }
+  .logo span { color: var(--lime); }
+  nav.links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+  nav.links a { text-decoration: none; opacity: 0.85; }
+  nav.links a:hover { opacity: 1; color: var(--lime); }
+  .call {
+    text-decoration: none; font-weight: 600; font-size: 14px;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 7px 14px; white-space: nowrap;
+  }
+  .call:hover { border-color: var(--lime); color: var(--lime); }
+
+  .hero {
+    color: #fff;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 70px, transparent 70px 140px),
+      radial-gradient(circle at 80% 20%, var(--turf-2), var(--turf) 45%, var(--turf-dark));
+    position: relative; overflow: hidden;
+  }
+  .hero svg.field { position: absolute; right: -60px; bottom: -40px; width: 560px; max-width: 80%; opacity: 0.18; }
+  .hero .wrap { position: relative; padding: 56px 0 64px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+    background: rgba(0,0,0,0.25); padding: 6px 12px; border-radius: 999px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa5ab; }
+  .dot.open { background: var(--lime); box-shadow: 0 0 0 4px rgba(198,244,50,0.25); }
+  .hero h1 { font-size: clamp(36px, 7vw, 68px); font-weight: 900; margin-top: 18px; max-width: 14ch; }
+  .hero h1 em { font-style: normal; color: var(--lime); }
+  .hero p.lede { font-size: 18px; max-width: 46ch; opacity: 0.9; margin: 16px 0 28px; }
+
+  .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+  .action {
+    display: block; text-decoration: none; background: var(--card); color: var(--ink);
+    border-radius: var(--radius); padding: 16px 18px; border: 2px solid transparent;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .action:hover { border-color: var(--lime); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+  .action b { display: block; font-family: Archivo, sans-serif; font-size: 18px; }
+  .action small { color: var(--muted); font-size: 13px; }
+  .action.primary { background: var(--lime); }
+  .action.primary small { color: #2c3a12; }
+
+  section { padding: 64px 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--turf-2); }
+  section h2 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 12px; }
+  .sub { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+  .block-title { font-size: 20px; margin: 36px 0 12px; }
+
+  .grid { display: grid; gap: 16px; }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { font-size: 20px; margin-bottom: 6px; }
+  .price { font-family: Archivo, sans-serif; font-weight: 900; font-size: 30px; color: var(--turf); }
+  .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .card ul { padding-left: 18px; margin: 10px 0 0; color: var(--muted); }
+  .card li { margin-bottom: 4px; }
+  .card .btn { margin-top: 16px; }
+  .card p.small { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+  #rent .g3 > .card { display: flex; flex-direction: column; align-items: flex-start; }
+  #rent .g3 > .card > .btn { margin-top: auto; }
+  #rent .g3 > .card > :nth-last-child(2) { margin-bottom: 20px; }
+  #rent .card .tiers { width: 100%; }
+  .policy { margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: start; }
+  .policy h3 { font-size: 17px; margin: 0; }
+  .policy ul { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; font-size: 14px; }
+
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+    background: var(--turf); color: #fff; padding: 11px 18px; border-radius: 10px; border: 0; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--turf-dark); }
+  .btn.ghost { background: transparent; color: var(--turf); border: 1.5px solid var(--turf); }
+  .btn.ghost:hover { background: var(--turf); color: #fff; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .btn-row .btn { margin-top: 0; }
+
+  table.tiers { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  .tiers td { padding: 6px 0; border-top: 1px solid var(--line); }
+  .tiers td:last-child { text-align: right; font-weight: 600; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab {
+    border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px;
+    font: 600 14px Inter, sans-serif; cursor: pointer; color: var(--ink);
+  }
+  .tab[aria-selected="true"] { background: var(--turf); border-color: var(--turf); color: #fff; }
+  [hidden] { display: none !important; }
+
+  /* Live league data */
+  .stamp { font-size: 13px; color: var(--muted); margin: -16px 0 24px; display: flex; align-items: center; gap: 8px; }
+  .stamp .live { width: 8px; height: 8px; border-radius: 50%; background: #2fb344; box-shadow: 0 0 0 3px rgba(47,179,68,0.2); }
+  #weekBlock .block-title { margin-top: 0; }
+  .week-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+  .week-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .week-nav { display: flex; gap: 8px; }
+  .week-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); color: var(--turf); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s, border-color .2s; }
+  .week-nav button:hover:not(:disabled) { background: var(--turf); color: #fff; border-color: var(--turf); }
+  .week-nav button:disabled { opacity: .35; cursor: default; }
+  .week { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, calc((100% - 32px) / 3)); gap: 16px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; padding: 4px 2px 10px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; }
+  .night { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; }
+  .night.today { border-color: var(--lc); box-shadow: 0 0 0 2px var(--lc); }
+  .night-head { display: flex; gap: 14px; align-items: center; padding: 16px; background: var(--lc); background: linear-gradient(135deg, var(--lc), color-mix(in srgb, var(--lc) 70%, #000)); color: #fff; position: relative; }
+  .night-head::after { content: ""; position: absolute; right: -20px; top: -30px; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.12); }
+  .datebox { flex: none; width: 56px; border-radius: 12px; background: #fff; color: var(--ink); text-align: center; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+  .datebox span { display: block; font: 700 10px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; background: color-mix(in srgb, var(--lc) 14%, #fff); color: var(--lc); padding: 3px 0; }
+  .datebox b { display: block; font: 900 24px Archivo, sans-serif; line-height: 1.15; padding: 2px 0 4px; }
+  .night h4 { margin: 0; font: 700 17px Archivo, sans-serif; display: flex; align-items: center; gap: 6px; }
+  .night .lg { font-size: 13px; margin-top: 3px; display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.92); }
+  .night .venue { font-size: 12px; margin-top: 2px; display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.75); }
+  .night .lg .i, .night .venue .i { width: 14px; height: 14px; }
+  .night .tag { background: var(--lime); color: var(--ink); margin-left: 4px; }
+  .games { display: grid; gap: 8px; padding: 12px; }
+  .game { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; transition: border-color .2s, background .2s; }
+  .game:hover { border-color: color-mix(in srgb, var(--lc) 45%, #fff); }
+  .game.next, .game.live { border-color: var(--lc); background: color-mix(in srgb, var(--lc) 5%, #fff); }
+  .gtime { display: flex; align-items: center; gap: 6px; font: 700 13px Inter, sans-serif; color: var(--lc); margin-bottom: 6px; }
+  .gtime .i { width: 14px; height: 14px; }
+  .badge { margin-left: auto; font: 700 10px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; background: var(--paper); color: var(--muted); }
+  .game.next .badge { background: var(--lc); color: #fff; }
+  .game.live .badge { background: #d93025; color: #fff; animation: pulseR 1.6s infinite; }
+  .game.final .badge { background: var(--ink); color: #fff; }
+  @keyframes pulseR { 0% { box-shadow: 0 0 0 0 rgba(217,48,37,.5); } 70% { box-shadow: 0 0 0 7px rgba(217,48,37,0); } 100% { box-shadow: 0 0 0 0 rgba(217,48,37,0); } }
+  .side { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 3px 0; font-size: 14px; }
+  .side .nm { font-weight: 600; line-height: 1.25; }
+  .side .rk { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .side .sc { font: 900 18px Archivo, sans-serif; min-width: 20px; text-align: right; }
+  .side.won .sc { color: var(--lc); }
+  .side.lost .nm, .side.lost .sc { color: var(--muted); }
+  .crest { display: block; width: 26px; height: 29px; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.18)); }
+  .tm { display: inline-flex; align-items: center; gap: 8px; }
+  .tm .crest { width: 20px; height: 22px; }
+  .night { cursor: pointer; }
+  .night:focus-visible { outline: 3px solid var(--lc); outline-offset: 2px; }
+  .stdlg { border: 0; border-radius: 18px; padding: 0; width: min(520px, 92vw); max-height: 88vh; overflow: auto; background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .stdlg::backdrop { background: rgba(8, 30, 20, .6); }
+  .stdlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px; background: linear-gradient(135deg, var(--lc), color-mix(in srgb, var(--lc) 70%, #000)); color: #fff; }
+  .stdlg-head h3 { margin: 0; font-size: 18px; }
+  .stdlg-head p { margin: 2px 0 0; font-size: 13px; color: rgba(255,255,255,.85); }
+  .stdlg-head button { background: rgba(255,255,255,.18); border: 0; color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
+  .stdlg-head button:hover { background: rgba(255,255,255,.3); }
+  .stdlg-note { margin: 12px 18px 0; font-size: 13px; color: var(--muted); }
+  .stdlg-body { padding: 8px 18px 4px; }
+  .stdlg .stand td, .stdlg .stand th { padding-top: 9px; padding-bottom: 9px; }
+  .stdlg .stand tr.hl td { background: color-mix(in srgb, var(--lc) 12%, #fff); font-weight: 700; }
+  .stdlg-key { margin: 0; padding: 4px 18px 16px; font-size: 12px; color: var(--muted); }
+  .mv { display: inline-flex; align-items: center; gap: 2px; font: 700 12px Inter, sans-serif; margin-left: 2px; }
+  .mv svg { width: 10px; height: 10px; fill: currentColor; }
+  .mv.up { color: #1a8f4a; }
+  .mv.down { color: #d93025; }
+  .lcard { border-top: 4px solid var(--lc, var(--turf)); }
+  .lcard .prog i { background: var(--lc, var(--turf-2)) !important; }
+  .lcard .lghead { display: flex; gap: 12px; align-items: center; }
+  .lcard .lghead .ico { background: color-mix(in srgb, var(--lc) 12%, #fff); color: var(--lc); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--turf); color: #fff; border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
+
+  .suspend { margin-top: 20px; background: #fff6f5; border: 1px solid #f3c9c4; border-radius: var(--radius); padding: 14px 16px; }
+  .suspend h3 { font-size: 16px; margin-bottom: 6px; color: #9b1c12; }
+  .suspend .item { font-size: 14px; padding: 4px 0; }
+  .suspend .why { color: var(--muted); }
+
+  .signup { margin-top: 20px; background: var(--turf-dark); color: #fff; border-radius: var(--radius); padding: 20px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; align-items: center; }
+  .signup h3 { font-size: 22px; margin-top: 4px; }
+  .signup p { margin: 6px 0 0; color: rgba(255,255,255,0.78); font-size: 14px; }
+  .signup p a { color: var(--lime); }
+  .signup-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .signup-list a { display: block; text-decoration: none; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .signup-list a:hover { border-color: var(--lime); }
+  .signup-list b { display: block; }
+  .signup-list span { color: rgba(255,255,255,0.7); font-size: 13px; }
+
+  .lcard { display: flex; flex-direction: column; gap: 12px; }
+  .lcard h3 { font-size: 18px; margin: 0; }
+  .lcard .meta { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  .lcard .prog { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .lcard .prog i { display: block; height: 100%; background: var(--turf-2); }
+  .champ { display: flex; align-items: center; gap: 8px; font-size: 13px; background: #f3fadf; border: 1px solid #dcefa3; border-radius: 10px; padding: 7px 10px; }
+  .champ svg { flex: none; }
+  .champ a { color: var(--turf); font-weight: 600; }
+  table.stand { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .stand th { text-align: right; font-size: 12px; font-weight: 600; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  .stand td { text-align: right; padding: 6px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .stand td:not(:first-child), .stand th { white-space: nowrap; }
+  .stand td:first-child { line-height: 1.25; }
+  .stand th:first-child, .stand td:first-child { text-align: left; padding-left: 0; }
+  .stand td.pts { font-weight: 700; color: var(--turf); }
+  .stand tr.lead td:first-child { font-weight: 600; }
+  .lcard .toggle { background: none; border: 0; color: var(--turf); font: 600 14px Inter, sans-serif; cursor: pointer; padding: 0; text-align: left; }
+  .lcard .results { font-size: 14px; color: var(--muted); }
+  .lcard .results b { color: var(--ink); font-weight: 600; }
+  .lcard .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  .lcard .links .btn { padding: 8px 14px; font-size: 14px; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .fact { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .fact b { display: block; font: 900 22px Archivo, sans-serif; color: var(--turf); }
+  .fact span { font-size: 13px; color: var(--muted); }
+
+  .ycard h3 { font-size: 18px; }
+  .ycard .day { color: var(--turf); font-weight: 600; font-size: 14px; margin: 2px 0 8px; }
+  .ycard .times { font-size: 14px; color: var(--muted); }
+  .ycard .champ { margin-top: 10px; }
+  .notice { background: var(--turf-dark); color: #fff; border-radius: var(--radius); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .notice h3 { font-size: 20px; }
+  .notice p { margin: 4px 0 0; color: rgba(255,255,255,0.8); font-size: 14px; max-width: 60ch; }
+  .notice .btn { background: var(--lime); color: var(--ink); }
+
+  .party { background: var(--turf-dark); color: #fff; }
+  .party .eyebrow { color: var(--lime); }
+  .party .sub { color: rgba(255,255,255,0.75); }
+  .party .card { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: #fff; }
+  .party .card ul { color: rgba(255,255,255,0.78); }
+  .party .block-title { color: #fff; }
+  .pkgs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .pkg { display: flex; flex-direction: column; gap: 4px; }
+  .pkg .tagrow { min-height: 22px; margin-bottom: 4px; }
+  .pkg .tagrow .ribbon { display: inline-block; line-height: 1.35; }
+  .pkg .pkghead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  @media (max-width: 1100px) {
+    .pkg .tagrow { min-height: 40px; }
+    .pkg h3 { font-size: 17px; }
+    .pkg .price { font-size: 22px; }
+  }
+  @media (max-width: 760px) { .pkg .tagrow { min-height: 22px; } .pkg h3 { font-size: 18px; } .pkg .price { font-size: 26px; } }
+  .pkg h3 { font-size: 18px; margin: 0; white-space: nowrap; }
+  .pkg .price { color: var(--lime); font-size: 28px; }
+  .pkg .kids { font-size: 13px; color: rgba(255,255,255,0.75); min-height: 2.8em; }
+  .pkg ul { font-size: 13px; padding-left: 16px; margin-top: 8px; }
+  .pkg .dep { margin-top: auto; padding-top: 10px; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.8); }
+  .pkg .pick { margin-top: 8px; background: transparent; border: 1.5px solid var(--lime); color: var(--lime); font: 600 13px Inter, sans-serif; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+  .pkg .pick:hover { background: var(--lime); color: var(--ink); }
+  .ribbon { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--lime); color: var(--ink); border-radius: 6px; padding: 2px 6px; }
+  .party table.tiers td { border-top-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.85); }
+  form.request { display: grid; gap: 12px; }
+  form.request label { font-size: 13px; font-weight: 600; display: grid; gap: 6px; }
+  form.request input, form.request select, form.request textarea {
+    font: 15px Inter, sans-serif; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.25); color: #fff; width: 100%;
+  }
+  form.request textarea { min-height: 70px; resize: vertical; }
+  form.request select option { color: var(--ink); }
+  form.request .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  form.request .btn { background: var(--lime); color: var(--ink); }
+  .estimate { background: rgba(0,0,0,0.25); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .estimate b { color: var(--lime); }
+  .note { font-size: 13px; color: rgba(255,255,255,0.7); margin: 0; }
+  .ok { background: rgba(198,244,50,0.15); border: 1px solid var(--lime); padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; padding: 0;
+    background: linear-gradient(135deg, var(--turf), var(--turf-dark)) center / cover no-repeat; color: #fff; text-align: left; font: inherit; }
+  .video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,0.75)); }
+  .video .play { position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(0,0,0,0.6); z-index: 1; display: grid; place-items: center; }
+  .video:hover .play { background: #c4302b; }
+  .video .vt { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font-size: 14px; font-weight: 600; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .party-video { margin-top: 16px; }
+
+  .coach b { display: block; }
+  .coach span { color: var(--muted); font-size: 14px; }
+
+  /* Rules */
+  .rules-list { display: grid; gap: 10px; }
+  details.rule { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  details.rule summary { cursor: pointer; list-style: none; padding: 14px 18px; font: 700 16px Archivo, sans-serif; display: flex; gap: 14px; align-items: center; }
+  details.rule summary::-webkit-details-marker { display: none; }
+  details.rule summary::after { content: "+"; font: 600 22px Inter, sans-serif; color: var(--turf); margin-left: auto; transition: rotate .25s ease; }
+  details.rule[open] summary::after { rotate: 45deg; }
+  details.rule summary small { font: 500 13px Inter, sans-serif; color: var(--muted); margin-left: 4px; }
+  details.rule { transition: border-color .2s, box-shadow .2s; }
+  details.rule:hover, details.rule[open] { border-color: #c9d8cc; box-shadow: 0 8px 22px rgba(16,24,26,0.06); }
+  details.rule .body { padding: 0 18px 16px; font-size: 15px; }
+  details.rule h4 { font: 700 14px Archivo, sans-serif; margin: 14px 0 4px; color: var(--turf); }
+  details.rule ul { margin: 4px 0 0; padding-left: 18px; color: #2e3a3f; }
+  details.rule li { margin-bottom: 5px; }
+  .pts-table { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+  .pts-table span { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+  .pts-table b { color: var(--turf); }
+
+  .info { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+  .hours td { padding: 4px 0; font-size: 15px; }
+  .hours td:first-child { color: var(--muted); padding-right: 18px; }
+  .contact { list-style: none; padding: 0 !important; margin: 8px 0 0 !important; }
+  .contact li { padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); }
+  .contact li:first-child { border-top: 0; }
+  .contact li div > span { display: block; font-size: 13px; color: var(--muted); }
+  .contact.ilist { gap: 0; }
+  .contact a { text-decoration: none; font-weight: 600; color: var(--turf); }
+  .about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+  .videos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+
+  .golive { background: #fffbea; border: 1px dashed #c9a400; border-radius: var(--radius); padding: 20px 22px; }
+  .golive h3 { font-size: 20px; }
+  .golive ol { margin: 10px 0 0; padding-left: 20px; }
+  .golive li { margin-bottom: 6px; }
+
+  /* Icons */
+  .i { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ico { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #e3f2e7; color: var(--turf); flex: none; transition: background .2s, color .2s, rotate .3s; }
+  .ico.sm { width: 34px; height: 34px; border-radius: 10px; }
+  .ico.sm .i { width: 17px; height: 17px; }
+  .card:hover .ico, details.rule:hover .ico { background: var(--turf); color: var(--lime); }
+  .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .card-head h3 { margin: 0 !important; }
+  ul.ticks { list-style: none; padding-left: 0 !important; }
+  ul.ticks li { position: relative; padding-left: 27px; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: #e1f2e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23157347' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat; }
+  .party ul.ticks li::before { background-color: rgba(198,244,50,0.16); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c6f432' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  ul.ilist { list-style: none; padding: 0 !important; margin: 8px 0 0 !important; display: grid; gap: 12px; }
+  ul.ilist li { display: flex; gap: 12px; align-items: center; color: var(--ink); margin: 0; }
+  .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .feat { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .feat b { display: block; font-family: Archivo, sans-serif; font-size: 16px; }
+  .feat span { color: var(--muted); font-size: 14px; }
+
+  /* Motion */
+  .card, .feat, .fact { transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .lift:hover { translate: 0 -4px; box-shadow: 0 14px 30px rgba(16, 24, 26, 0.09); border-color: #c9d8cc; }
+  .party .pkg:hover { border-color: rgba(198,244,50,0.6); }
+  .party .pkg.chosen { border-color: var(--lime); background: rgba(198,244,50,0.09); box-shadow: inset 0 0 0 1px var(--lime); }
+  .party .pkg.chosen .pick { background: var(--lime); color: var(--ink); }
+  .btn .arr, .action .arr { transition: translate .2s ease; }
+  .btn:hover .arr, .action:hover .arr { translate: 4px 0; }
+  .btn .arr { width: 16px; height: 16px; vertical-align: -3px; margin-left: 6px; }
+  .js .reveal { opacity: 0; transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), translate .25s ease, box-shadow .25s ease, border-color .25s ease;
+    transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s, 0s; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .lcard .prog i { width: 0 !important; transition: width 1.4s cubic-bezier(.2,.7,.2,1) .3s; }
+  .js .lcard.in .prog i { width: var(--w) !important; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-22px) rotate(40deg); } }
+  @keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: .35; } 50% { transform: scaleX(.6); opacity: .15; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(198,244,50,.65); } 70% { box-shadow: 0 0 0 10px rgba(198,244,50,0); } 100% { box-shadow: 0 0 0 0 rgba(198,244,50,0); } }
+  @keyframes pulseG { 0% { box-shadow: 0 0 0 0 rgba(47,179,68,.55); } 70% { box-shadow: 0 0 0 8px rgba(47,179,68,0); } 100% { box-shadow: 0 0 0 0 rgba(47,179,68,0); } }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  @keyframes open { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .hero .status { animation: rise .6s ease both; }
+  .hero h1 { animation: rise .7s .1s ease both; }
+  .hero p.lede { animation: rise .7s .22s ease both; }
+  .hero .actions { animation: rise .7s .34s ease both; }
+  .hero svg.field * { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.6s .2s ease-out forwards; }
+  .hero .ball { position: absolute; right: 20%; bottom: 58px; width: 70px; height: 70px; color: #fff; animation: bob 3.4s ease-in-out infinite; }
+  .hero .ball-shadow { position: absolute; right: calc(20% + 8px); bottom: 40px; width: 54px; height: 10px; border-radius: 50%; background: #000; animation: shadow 3.4s ease-in-out infinite; }
+  .dot.open { animation: pulse 2s infinite; }
+  .stamp .live, .ticker .live { animation: pulseG 2s infinite; }
+  .night.today .tag { animation: pulse 2s infinite; }
+  details.rule[open] .body { animation: open .35s ease; }
+  .action { position: relative; }
+  .proof { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; color: rgba(255,255,255,0.85); font-size: 14px; text-decoration: none; animation: rise .7s .46s ease both; }
+  .proof b { color: #fff; }
+  .proof:hover b { color: var(--lime); }
+  .proof .stars { display: inline-flex; gap: 2px; color: #ffc93c; }
+  .proof .stars .i { width: 15px; height: 15px; }
+  .action .ico { width: 38px; height: 38px; margin-bottom: 10px; }
+  .action.primary .ico { background: rgba(10,54,34,0.12); color: var(--turf-dark); }
+  .action .arr { position: absolute; top: 18px; right: 18px; width: 18px; height: 18px; color: var(--muted); }
+  .action.primary .arr { color: var(--turf-dark); }
+
+  /* Live ticker */
+  .ticker { background: #0b1210; color: #dfe7e2; display: flex; align-items: center; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .ticker-label { flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 16px; font: 700 12px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); background: #0b1210; position: relative; z-index: 1; }
+  .ticker-label::after { content: ""; position: absolute; top: 0; bottom: 0; right: -28px; width: 28px; background: linear-gradient(90deg, #0b1210, transparent); }
+  .ticker .live { width: 8px; height: 8px; border-radius: 50%; background: #2fb344; }
+  .ticker-track { overflow: hidden; flex: 1; }
+  .ticker-move { display: flex; width: max-content; animation: ticker var(--dur, 60s) linear infinite; }
+  .ticker:hover .ticker-move { animation-play-state: paused; }
+  .ticker-item { padding: 12px 22px; white-space: nowrap; border-right: 1px solid rgba(255,255,255,0.08); }
+  .ticker-item em { font-style: normal; color: #8fa199; margin-right: 8px; }
+  .ticker-item b { color: #fff; font-weight: 600; }
+  .ticker-item .sc { color: var(--lime); font-weight: 700; margin: 0 6px; }
+
+  footer { background: #0b1210; color: #b9c4bf; font-size: 14px; padding: 48px 0 90px; }
+  footer a { color: #fff; text-decoration: none; }
+  footer a:hover { color: var(--lime); }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+  .foot h4 { margin: 0 0 10px; font: 700 12px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #7f9189; }
+  .foot p { margin: 8px 0 0; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .foot .brand .mark { width: 54px; height: 54px; }
+  .foot .w1 { font-size: 27px; }
+  .foot .tagline { font: italic 800 13px Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #f37021; margin-top: 12px; }
+  .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: #7f9189; }
+  .built { display: inline-flex; align-items: center; gap: 8px; color: #b9c4bf; }
+  .built b { color: #fff; font-weight: 600; letter-spacing: .01em; }
+  .pl-mark .top { transition: transform .3s ease; }
+  .built:hover .pl-mark .top { transform: translateY(-2px); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 46px; height: 46px; flex: none; transition: rotate .7s cubic-bezier(.2,.7,.2,1); }
+  .brand:hover .mark { rotate: -25deg; }
+  .wm { display: grid; line-height: 1; }
+  .w1 { font: italic 900 23px Archivo, sans-serif; letter-spacing: .02em; color: #f37021; }
+  .w2 { display: inline-block; margin-top: 3px; background: #1f4ea3; transform: skewX(-14deg); padding: 3px 8px 3px 7px; border-radius: 3px; justify-self: start; }
+  .w2 > span { display: inline-flex; align-items: center; transform: skewX(14deg); font: 800 11.5px Archivo, sans-serif; letter-spacing: .2em; color: #fff; white-space: nowrap; }
+  .w2 .o { width: 11px; height: 11px; margin: 0 .2em 0 .02em; transition: rotate .7s ease; }
+  .brand:hover .w2 .o { rotate: 180deg; }
+  .logo .ballmark { width: 22px; height: 22px; vertical-align: -5px; margin-right: 6px; color: var(--lime); transition: rotate .6s ease; }
+  .logo:hover .ballmark { rotate: 180deg; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+    .hero svg.field * { stroke-dashoffset: 0; }
+    .ticker-track { overflow-x: auto; }
+  }
+
+  .dock { display: none; }
+
+  @media (max-width: 960px) {
+    .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pkgs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(230px, 46%); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .pkg { scroll-snap-align: start; }
+    .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    nav.links { display: none; }
+    .g3, .g2, .info { grid-template-columns: 1fr; }
+    .actions { grid-template-columns: 1fr; }
+    .hero .wrap { padding: 36px 0 44px; }
+    section { padding: 48px 0; }
+    form.request .row { grid-template-columns: 1fr; }
+    .signup { grid-template-columns: 1fr; }
+    .week { grid-auto-columns: 86%; }
+    .week-nav { display: none; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .policy, .policy ul, .about-facts { grid-template-columns: 1fr; }
+    .pkgs { grid-auto-columns: 78%; }
+    .feats, .foot { grid-template-columns: 1fr; }
+    .brand .mark { width: 38px; height: 38px; }
+    .w1 { font-size: 19px; }
+    .w2 > span { font-size: 10px; letter-spacing: .16em; }
+    .action { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 14px 44px 14px 16px; }
+    .action .ico { grid-row: span 2; margin: 0; }
+    .action .arr { top: 50%; margin-top: -9px; }
+    details.rule summary small { display: none; }
+    .hero .ball { right: 16px; bottom: auto; top: 22px; width: 44px; height: 44px; }
+    .hero .ball-shadow { display: none; }
+    .dock {
+      display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    }
+    .dock a { text-decoration: none; text-align: center; padding: 12px 4px 14px; font-size: 13px; font-weight: 600; color: var(--turf); }
+    .dock a.main { background: var(--turf); color: #fff; }
+  }
+  @media (max-width: 520px) {
+    .videos { grid-template-columns: 1fr; }
+  }
+
+  /* Video player sheet */
+  .vdlg { border: 0; padding: 0; background: #000; color: #fff; width: min(900px, 94vw); border-radius: 16px; overflow: hidden; }
+  .vdlg::backdrop { background: rgba(0, 0, 0, .8); }
+  .vdlg .vbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: 14px; }
+  .vdlg .vbar button { background: rgba(255,255,255,.18); border: 0; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; line-height: 1; cursor: pointer; flex: none; }
+  .vdlg .vframe { position: relative; aspect-ratio: 16 / 9; }
+  .vdlg iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Phone: behave like an app */
+  html { -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 860px) {
+    html { overscroll-behavior-y: none; }
+    body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); -webkit-text-size-adjust: 100%; }
+    header.top { padding-top: env(safe-area-inset-top); }
+    .btn, .action, .game, .night, .tab, .video, details.rule summary { transition: transform .12s ease; }
+    .btn:active, .action:active, .game:active, .night:active, .pick:active, .tab:active, .video:active, .dock a:active { transform: scale(.97); }
+    .btn, .pick, .tab, .chip, .toggle, details.rule summary { min-height: 44px; }
+    .dock { background: rgba(255,255,255,.92); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid rgba(0,0,0,.08); }
+    .dock a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px 7px; min-height: 56px; font-size: 11px; font-weight: 600; letter-spacing: .02em; color: #5a6b62; background: transparent; }
+    .dock a .i { width: 22px; height: 22px; }
+    .dock { grid-template-columns: repeat(5, 1fr); }
+    .dock a { position: relative; transition: color .2s; }
+    .dock a::before { content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 0 0 3px 3px; background: var(--turf); transform: scaleX(0); transition: transform .25s ease; }
+    .dock a.on { color: var(--turf); }
+    .dock a.on::before { transform: scaleX(1); }
+    .dock a.on .i { transform: translateY(-1px) scale(1.08); }
+    .dock a .i { transition: transform .2s ease; }
+    .stdlg, .vdlg { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh; animation: sheetUp .28s cubic-bezier(.2,.8,.2,1); padding-bottom: env(safe-area-inset-bottom); }
+    .stdlg::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.55); position: absolute; top: 7px; left: 50%; margin-left: -22px; z-index: 1; }
+    .vdlg { background: #000; }
+    .vdlg .vframe { aspect-ratio: 16 / 9; }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .stdlg, .vdlg { animation: none !important; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mis-mark" viewBox="0 0 50 50"><path d="M4.5 33 A23 23 0 0 1 45.5 14" fill="none" stroke="#f37021" stroke-width="4" stroke-linecap="round"/><defs><clipPath id="misClip"><circle cx="26" cy="28" r="17"/></clipPath></defs><circle cx="26" cy="28" r="17" fill="#fff"/><g clip-path="url(#misClip)"><polygon points="26.00,16.44 21.15,12.92 23.00,7.21 29.00,7.21 30.85,12.92" fill="#1f4ea3"/><polygon points="36.99,24.43 38.85,18.73 44.84,18.73 46.69,24.43 41.84,27.95" fill="#1f4ea3"/><polygon points="32.79,37.35 38.79,37.35 40.64,43.05 35.79,46.58 30.94,43.05" fill="#1f4ea3"/><polygon points="19.21,37.35 21.06,43.05 16.21,46.58 11.36,43.05 13.21,37.35" fill="#1f4ea3"/><polygon points="15.01,24.43 10.16,27.95 5.31,24.43 7.16,18.73 13.15,18.73" fill="#1f4ea3"/><g stroke="#1f4ea3" stroke-width="1.3" stroke-linecap="round"><line x1="26.00" y1="22.90" x2="26.00" y2="16.44"/><line x1="30.85" y1="26.42" x2="36.99" y2="24.43"/><line x1="29.00" y1="32.13" x2="32.79" y2="37.35"/><line x1="23.00" y1="32.13" x2="19.21" y2="37.35"/><line x1="21.15" y1="26.42" x2="15.01" y2="24.43"/><line x1="30.85" y1="12.92" x2="38.85" y2="18.73"/><line x1="41.84" y1="27.95" x2="38.79" y2="37.35"/><line x1="30.94" y1="43.05" x2="21.06" y2="43.05"/><line x1="13.21" y1="37.35" x2="10.16" y2="27.95"/><line x1="13.15" y1="18.73" x2="21.15" y2="12.92"/></g></g><polygon points="26.00,22.90 30.85,26.42 29.00,32.13 23.00,32.13 21.15,26.42" fill="#1f4ea3"/><circle cx="26" cy="28" r="17" fill="none" stroke="#1f4ea3" stroke-width="1.56"/></symbol>
+    <symbol id="mis-o" viewBox="0 0 20 20"><defs><clipPath id="misClipO"><circle cx="10" cy="10" r="8.6"/></clipPath></defs><circle cx="10" cy="10" r="8.6" fill="#fff"/><g clip-path="url(#misClipO)"><polygon points="10.00,4.15 7.55,2.37 8.48,-0.52 11.52,-0.52 12.45,2.37" fill="#1f4ea3"/><polygon points="15.56,8.19 16.50,5.31 19.53,5.31 20.47,8.19 18.02,9.98" fill="#1f4ea3"/><polygon points="13.44,14.73 16.47,14.73 17.41,17.62 14.95,19.40 12.50,17.62" fill="#1f4ea3"/><polygon points="6.56,14.73 7.50,17.62 5.05,19.40 2.59,17.62 3.53,14.73" fill="#1f4ea3"/><polygon points="4.44,8.19 1.98,9.98 -0.47,8.19 0.47,5.31 3.50,5.31" fill="#1f4ea3"/><g stroke="#1f4ea3" stroke-width="0.9" stroke-linecap="round"><line x1="10.00" y1="7.42" x2="10.00" y2="4.15"/><line x1="12.45" y1="9.20" x2="15.56" y2="8.19"/><line x1="11.52" y1="12.09" x2="13.44" y2="14.73"/><line x1="8.48" y1="12.09" x2="6.56" y2="14.73"/><line x1="7.55" y1="9.20" x2="4.44" y2="8.19"/><line x1="12.45" y1="2.37" x2="16.50" y2="5.31"/><line x1="18.02" y1="9.98" x2="16.47" y2="14.73"/><line x1="12.50" y1="17.62" x2="7.50" y2="17.62"/><line x1="3.53" y1="14.73" x2="1.98" y2="9.98"/><line x1="3.50" y1="5.31" x2="7.55" y2="2.37"/></g></g><polygon points="10.00,7.42 12.45,9.20 11.52,12.09 8.48,12.09 7.55,9.20" fill="#1f4ea3"/><circle cx="10" cy="10" r="8.6" fill="none" stroke="#1f4ea3" stroke-width="1.08"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.2 3.1-1.6 5h-5.2l-1.6-5z" fill="currentColor"/><path d="M12 2v5M16.2 10.1l5-1.6M14.6 15.1l3 4.2M9.4 15.1l-3 4.2M7.8 10.1l-5-1.6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h2M14 15h2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 21h20M4 16c2 0 2 1.5 4 1.5s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M12 11V7"/><path d="M12 5a1.2 1.2 0 0 0 1.2-1.2C13.2 2.9 12 1.5 12 1.5s-1.2 1.4-1.2 2.3A1.2 1.2 0 0 0 12 5z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-field" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14M2 9h3v6H2M22 9h-3v6h3"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-baseball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M5.6 5.2c2.3 2.3 2.3 11.3 0 13.6M18.4 5.2c-2.3 2.3-2.3 11.3 0 13.6"/></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0M9 14l3 4 3-4"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12l2 2 4-4M9 18h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="8" height="12" rx="1.5" fill="#f4c20d" stroke="none" transform="rotate(-12 7 12)"/><rect x="9" y="5" width="8" height="12" rx="1.5" fill="#d93025" stroke="none"/><rect x="14" y="6" width="8" height="12" rx="1.5" fill="#1a73e8" stroke="none" transform="rotate(12 18 12)"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16v-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-whistle" viewBox="0 0 24 24"><path d="M9 9h12v4l-6 1a6 6 0 1 1-6-5z"/><circle cx="9" cy="15" r="2"/><path d="M13 9V6"/></symbol>
+    <symbol id="i-mixed" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M10 20c0-3 2.7-5 6-5s6 2 6 5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21zM7.5 12.5l2 2M10.5 9.5l2 2M13.5 6.5l2 2"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2.5-6-7-6 0 4 2.5 6 7 6zM6 21h12"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4h13l-2.5 4L17 12H4"/></symbol>
+    <symbol id="i-beer" viewBox="0 0 24 24"><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M5 8h12v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 12v5M13 12v5M5.5 8A2.5 2.5 0 0 1 8 4a3 3 0 0 1 5 0 2.5 2.5 0 0 1 4 4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+  </defs>
+</svg>
+
+<div class="sample-bar sample-only"><strong>Preview of your new site</strong>, built by ProcessLayer from your current pages. League data is live from EZLeagues. <a href="#golive">What it takes to switch it on</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Marietta Indoor Sports, home"><svg class="mark" aria-hidden="true"><use href="#mis-mark"/></svg><span class="wm" aria-hidden="true"><span class="w1">MARIETTA</span><span class="w2"><span>INDOOR SP<svg class="o"><use href="#mis-o"/></svg>RTS</span></span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#rent">Rentals</a>
+      <a href="#leagues">Leagues</a>
+      <a href="#parties">Parties</a>
+      <a href="#rules">Rules</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="call" href="tel:+17704191125">770-419-1125</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="field" viewBox="0 0 280 140" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
+      <rect x="2" y="2" width="276" height="136" rx="6"/>
+      <line x1="140" y1="2" x2="140" y2="138"/>
+      <circle cx="140" cy="70" r="22"/>
+      <rect x="2" y="38" width="34" height="64"/>
+      <rect x="244" y="38" width="34" height="64"/>
+    </svg>
+    <span class="ball-shadow" aria-hidden="true"></span>
+    <svg class="i ball" aria-hidden="true" style="stroke-width:1.4"><use href="#i-ball"/></svg>
+    <div class="wrap">
+      <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">Checking hours</span></span>
+      <h1>We live and breathe <em>sports!</em></h1>
+      <p class="lede">Indoor turf for soccer, lacrosse and flag football, plus batting cages and pitching tunnels, right behind the Marietta Diner. Leagues, lessons, camps, birthday parties and a soccer shop.</p>
+      <div class="actions">
+        <a class="action primary" href="https://14430.ezfacility.com/" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span><svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <b>Book the field</b><small>Online, 24 hours a day. $150 per hour.</small>
+        </a>
+        <a class="action" href="#leagues"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></span><svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg><b>Join a league</b><small>Adult and youth soccer, 6 v 6</small></a>
+        <a class="action" href="#parties"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cake"/></svg></span><svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg><b>Plan a party</b><small>Packages from $250</small></a>
+      </div>
+      <a class="proof" href="https://www.facebook.com/p/Marietta-Indoor-Sports-100064791816044/" target="_blank" rel="noopener"><span class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span><span><b>88% recommend us</b> from 321 reviews on Facebook</span></a>
+    </div>
+  </div>
+
+  <div class="ticker" id="ticker" hidden aria-label="Today's games and latest scores">
+    <div class="ticker-label"><span class="live"></span>Live</div>
+    <div class="ticker-track"><div class="ticker-move" id="tickerMove"></div></div>
+  </div>
+
+  <section id="rent">
+    <div class="wrap">
+      <div class="eyebrow">Rentals</div>
+      <h2>Rent the field or a tunnel</h2>
+      <p class="sub">Book online any time through our booking system. The field works for soccer, lacrosse and flag football. Lessons with former Atlanta Braves players by phone.</p>
+      <div class="grid g3">
+        <div class="card lift">
+          <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-field"/></svg></span><h3>Soccer field</h3></div>
+          <div class="price">$150 <small>per hour</small></div>
+          <ul class="ticks">
+            <li>70 by 140 feet, 23-foot ceiling</li>
+            <li>GameDay Grass 3DH52 turf. It feels like grass.</li>
+            <li>Turf shoes or flats only, shin guards required</li>
+            <li>Extra field hour after a party: $150</li>
+          </ul>
+          <a class="btn" href="https://14430.ezfacility.com/" target="_blank" rel="noopener">Book the field<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="card lift">
+          <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-baseball"/></svg></span><h3>Pitching tunnels</h3></div>
+          <div class="price">$70 <small>per hour</small></div>
+          <p class="small" style="margin-top:4px">2 tunnels, 14 by 60 feet. The more hours you buy, the lower the rate.</p>
+          <table class="tiers" aria-label="Tunnel package rates">
+            <tr><td>0 to 10 hours</td><td>$70/hr</td></tr>
+            <tr><td>11 to 20 hours</td><td>$65/hr</td></tr>
+            <tr><td>21 to 30 hours</td><td>$60/hr</td></tr>
+            <tr><td>31 to 40 hours</td><td>$55/hr</td></tr>
+          </table>
+          <p class="small">We also have 3 batting cages, 14 by 35 feet. Call about cage time.</p>
+          <a class="btn" href="https://14430.ezfacility.com/" target="_blank" rel="noopener">Book a tunnel<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="card lift">
+          <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-coach"/></svg></span><h3>Baseball and softball lessons</h3></div>
+          <p class="small" style="margin:0 0 12px">Professional instructors on site. Call to schedule a session.</p>
+          <div class="grid" style="gap:10px">
+            <div class="coach"><b>Terry Harper</b><span>Former Atlanta Braves outfielder</span></div>
+            <div class="coach"><b>Napoleon Robinson</b><span>Former Atlanta Braves pitcher</span></div>
+            <div class="coach"><b>Scott Kittrell</b><span>Girls fastpitch softball</span></div>
+          </div>
+          <a class="btn ghost" href="tel:+17704191125">Call 770-419-1125</a>
+        </div>
+      </div>
+      <div class="card policy">
+        <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></span><h3>Booking policy</h3></div>
+        <ul class="ticks">
+          <li>Cancel at least 48 hours ahead for a Marietta Indoor Sports credit. This covers leagues and rentals.</li>
+          <li>Credit only. We cannot give cash or card refunds, so please do not call asking for one.</li>
+          <li>Scheduled appointments expire after 30 days. No exceptions.</li>
+          <li>Birthday parties need 2 weeks notice to cancel for a credit.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="leagues" style="background:#fff">
+    <div class="wrap">
+      <div class="eyebrow">Leagues</div>
+      <h2>Live from the field</h2>
+      <p class="sub">Standings, game times and suspensions come straight from our league system, so this page always shows this week's real game times.</p>
+      <p class="stamp" id="leagueStamp">Loading league data</p>
+
+      <div id="weekBlock" hidden>
+        <div class="week-head">
+          <div><h3 class="block-title" id="weekTitle" style="margin:0">This week at MIS</h3><p id="weekSub"></p></div>
+          <div class="week-nav"><button type="button" id="weekPrev" aria-label="Earlier days"><svg class="i" style="rotate:180deg" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" id="weekNext" aria-label="Later days"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="week" id="weekList"></div>
+      </div>
+
+      <div class="suspend" id="suspendBlock" hidden>
+        <h3>Suspended for the next game</h3>
+        <div id="suspendList"></div>
+      </div>
+
+      <div class="signup" id="signupBlock" hidden>
+        <div>
+          <div class="eyebrow" style="color:var(--lime)">Sign-ups open</div>
+          <h3 id="signupTitle">Next season</h3>
+          <p id="signupSub"></p>
+          <p>No team? <a href="https://visitor.r20.constantcontact.com/d.jsp?llr=wjhfeldab&amp;p=oi&amp;m=1103106317622&amp;sit=niawmg7eb&amp;f=a4bb00a2-ce11-4fcd-a7bd-97d77d5502e1" target="_blank" rel="noopener">Sign up as a free agent</a>.</p>
+        </div>
+        <div class="signup-list" id="signupList"></div>
+      </div>
+
+      <div class="tabs" role="tablist" style="margin-top:28px">
+        <button class="tab" role="tab" aria-selected="true" data-tab="adult">Adult</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="youth">Youth</button>
+      </div>
+
+      <div data-panel="adult">
+        <div class="grid g2" id="adultLeagues">
+          <div class="card"><h3>Adult leagues</h3><p class="small">Standings load from our league system. If they do not show, call 770-419-1125.</p></div>
+        </div>
+
+        <h3 class="block-title">How adult leagues work</h3>
+        <div class="facts">
+          <div class="fact"><b>6 v 6</b><span>Including the goalkeeper</span></div>
+          <div class="fact"><b>$900</b><span>Per team, referee fees included</span></div>
+          <div class="fact"><b>$180</b><span>Deposit holds your team's spot</span></div>
+          <div class="fact"><b>8 + 1</b><span>8-week season, finals in week 9</span></div>
+        </div>
+        <div class="grid g2">
+          <div class="card lift">
+            <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Team rules</h3></div>
+            <ul class="ticks">
+              <li>Up to 12 players per team.</li>
+              <li>Pay in full before the first game. No exceptions.</li>
+              <li>No refunds once you have paid and played.</li>
+              <li>Players cannot switch teams after the first game.</li>
+              <li>Rosters are frozen after week 3.</li>
+              <li>Matching uniforms required. No uniforms? Rent a set of bibs for $10 per game with a $50 deposit ($40 back when you return them).</li>
+              <li>More than 10 teams in a league? Extra games are played on Wednesday nights.</li>
+            </ul>
+            <div class="btn-row"><a class="btn ghost" href="#rules">Read the full rules<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </div>
+          <div class="card lift">
+            <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></span><h3>Win it, move up</h3></div>
+            <ul class="ticks">
+              <li>Champions get team T-shirts, their $180 deposit for next season and a team photo on this site.</li>
+              <li>Over 35 champions get T-shirts, medallions and a team photo on this site.</li>
+              <li>Division II and III champions, and any unbeaten team, move up to the next division.</li>
+              <li>The top 3 and bottom 3 teams each season can be moved up or down to keep games even.</li>
+            </ul>
+            <h3 style="font-size:17px;margin-top:18px">Need a team?</h3>
+            <p class="small" style="margin-top:4px">No team yet? Sign up as a free agent.</p>
+            <div class="btn-row"><a class="btn" href="https://visitor.r20.constantcontact.com/d.jsp?llr=wjhfeldab&amp;p=oi&amp;m=1103106317622&amp;sit=niawmg7eb&amp;f=a4bb00a2-ce11-4fcd-a7bd-97d77d5502e1" target="_blank" rel="noopener">Sign up as a free agent<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="youth" hidden>
+        <div class="notice">
+          <div>
+            <h3>Youth winter leagues, December to February</h3>
+            <p>Winter 2026/2027 dates and online sign-up are coming soon. Call to hold your team's spot now. A $200 deposit secures it.</p>
+          </div>
+          <a class="btn" href="tel:+17704191125">Call 770-419-1125</a>
+        </div>
+        <div class="grid g3" id="youthLeagues">
+          <div class="card ycard lift">
+            <div class="card-head"><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><h3>Girls U10/U11</h3></div>
+            <p class="day">Friday nights</p>
+            <p class="times">Last winter's game times: 5:30, 6:25 and 7:20 pm</p>
+            <div class="champ"><svg width="16" height="16" viewBox="0 0 24 24" fill="#8a6d00"><path d="M6 2h12v3h3v3a5 5 0 0 1-5 5h-.3A6 6 0 0 1 13 16v3h4v3H7v-3h4v-3a6 6 0 0 1-2.7-3H8a5 5 0 0 1-5-5V5h3V2zm0 5H5v1a3 3 0 0 0 1 2.2V7zm12 0v3.2A3 3 0 0 0 19 8V7h-1z"/></svg><span><b>2025/2026 champions:</b> Queen Bees. Runner-up: Savage Sisters.</span></div>
+          </div>
+          <div class="card ycard lift">
+            <div class="card-head"><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><h3>Girls U16</h3></div>
+            <p class="day">Saturdays</p>
+            <p class="times">Last winter's game times: 4:30, 5:25, 6:20 and 7:15 pm</p>
+            <div class="champ"><svg width="16" height="16" viewBox="0 0 24 24" fill="#8a6d00"><path d="M6 2h12v3h3v3a5 5 0 0 1-5 5h-.3A6 6 0 0 1 13 16v3h4v3H7v-3h4v-3a6 6 0 0 1-2.7-3H8a5 5 0 0 1-5-5V5h3V2zm0 5H5v1a3 3 0 0 0 1 2.2V7zm12 0v3.2A3 3 0 0 0 19 8V7h-1z"/></svg><span><b>2025/2026 champions:</b> Hatters Gold. Runner-up: Hatters Navy.</span></div>
+          </div>
+          <div class="card ycard lift">
+            <div class="card-head"><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><h3>Girls High School (U18)</h3></div>
+            <p class="day">Sundays</p>
+            <p class="times">Last winter's game times: 1:40, 3:30 and 5:20 pm</p>
+            <div class="champ"><svg width="16" height="16" viewBox="0 0 24 24" fill="#8a6d00"><path d="M6 2h12v3h3v3a5 5 0 0 1-5 5h-.3A6 6 0 0 1 13 16v3h4v3H7v-3h4v-3a6 6 0 0 1-2.7-3H8a5 5 0 0 1-5-5V5h3V2zm0 5H5v1a3 3 0 0 0 1 2.2V7zm12 0v3.2A3 3 0 0 0 19 8V7h-1z"/></svg><span><b>2025/2026 champions:</b> RSC Team #1. Runner-up: RSC Team #2.</span></div>
+          </div>
+          <div class="card ycard lift">
+            <div class="card-head"><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><h3>Boys U16</h3></div>
+            <p class="day">Saturdays</p>
+            <p class="times">Last winter's game times: 11:00 am, 11:55 am, 12:50, 1:45 and 2:40 pm</p>
+            <div class="champ"><svg width="16" height="16" viewBox="0 0 24 24" fill="#8a6d00"><path d="M6 2h12v3h3v3a5 5 0 0 1-5 5h-.3A6 6 0 0 1 13 16v3h4v3H7v-3h4v-3a6 6 0 0 1-2.7-3H8a5 5 0 0 1-5-5V5h3V2zm0 5H5v1a3 3 0 0 0 1 2.2V7zm12 0v3.2A3 3 0 0 0 19 8V7h-1z"/></svg><span><b>2025/2026 champions:</b> NASA WolfPack. Runner-up: Hillgrove HS.</span></div>
+          </div>
+          <div class="card ycard lift">
+            <div class="card-head"><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><h3>Boys U18</h3></div>
+            <p class="day">Sundays</p>
+            <p class="times">Last winter's game times: 12:00, 12:55, 1:45, 2:40 and 3:35 pm</p>
+            <div class="champ"><svg width="16" height="16" viewBox="0 0 24 24" fill="#8a6d00"><path d="M6 2h12v3h3v3a5 5 0 0 1-5 5h-.3A6 6 0 0 1 13 16v3h4v3H7v-3h4v-3a6 6 0 0 1-2.7-3H8a5 5 0 0 1-5-5V5h3V2zm0 5H5v1a3 3 0 0 0 1 2.2V7zm12 0v3.2A3 3 0 0 0 19 8V7h-1z"/></svg><span><b>2025/2026 champions:</b> Footie Fellas. Runner-up: Atlanta Juniors.</span></div>
+          </div>
+          <div class="card ycard lift">
+            <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Every youth league</h3></div>
+            <ul class="ticks" style="margin-top:4px">
+              <li>8 weeks including playoffs. All teams make the playoffs.</li>
+              <li>Last winter ran mid-December to the first weekend of February, with no games the weekend after Christmas.</li>
+              <li>Registration closes in early December.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="block-title">How youth leagues work</h3>
+        <div class="facts">
+          <div class="fact"><b>$900</b><span>Per team</span></div>
+          <div class="fact"><b>$200</b><span>Non-refundable deposit secures your spot</span></div>
+          <div class="fact"><b>6 v 6</b><span>Up to 12 players per roster</span></div>
+          <div class="fact"><b>2 x 24</b><span>Minute halves, 2-minute break</span></div>
+        </div>
+        <div class="grid g2">
+          <div class="card lift">
+            <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3>Before the first game</h3></div>
+            <ul class="ticks">
+              <li>The rest of the team fee is due on the day of the first game.</li>
+              <li>Player waiver forms are due on the day of the first game.</li>
+              <li>Rosters are frozen after the 3rd weekend.</li>
+              <li>Shin guards required. Indoor turf shoes or flats only, no outdoor molded cleats.</li>
+              <li>We accept MasterCard, Visa, Discover, AMEX and checks.</li>
+            </ul>
+          </div>
+          <div class="card lift">
+            <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></span><h3>Playoffs and prizes</h3></div>
+            <ul class="ticks">
+              <li>Playoff games are 26 minutes with no halftime.</li>
+              <li>A playoff tie goes straight to penalty kicks, best of 4 each. Still tied? Sudden death. Only players on the field at the final whistle may shoot.</li>
+              <li>1st place: team T-shirts and medallions.</li>
+              <li>2nd place: team T-shirts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="sample-only" style="margin:24px 0 0"><a class="btn ghost" href="league.html">Phase 2 idea: the full league hub (player, admin and referee views)</a></p>
+    </div>
+  </section>
+
+  <section id="parties" class="party">
+    <div class="wrap">
+      <div class="eyebrow">Birthday parties and events</div>
+      <h2>Throw the party on the field</h2>
+      <p class="sub">Kids play soccer, baseball, wiffle ball, kickball and football with a game coordinator, then everyone eats in the party area. Pick a package and request your date below.</p>
+
+      <div class="pkgs" id="pkgList"></div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card lift">
+          <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cake"/></svg></span><h3>Every package includes</h3></div>
+          <ul class="ticks">
+            <li>Field time with a game coordinator running the games</li>
+            <li>30 minutes in the party area at the end, with a party attendant to help</li>
+            <li>Napkins, plates, cups, forks and a table cloth</li>
+          </ul>
+          <h3 style="font-size:17px;margin-top:18px">Add-ons</h3>
+          <table class="tiers" aria-label="Party add-ons">
+            <tr><td>Extra hour of field time</td><td>$150</td></tr>
+            <tr><td>Extra game coordinator</td><td>$50/hr</td></tr>
+            <tr><td>Large cheese pizza (8 slices)</td><td>$13</td></tr>
+            <tr><td>Large pepperoni pizza (8 slices)</td><td>$14</td></tr>
+            <tr><td>Extra pizza toppings</td><td>$3</td></tr>
+            <tr><td>2-liter soda or Powerade</td><td>$4</td></tr>
+          </table>
+        </div>
+        <div class="card lift">
+          <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3>Good to know before you book</h3></div>
+          <ul class="ticks">
+            <li>Saturday parties run between 11 am and 6 pm. Sunday parties between 12 pm and 6 pm.</li>
+            <li>A 50% deposit holds your date. It goes toward your balance.</li>
+            <li>Deposits are non-refundable, including for cancellations. Please only book if you are sure of the date.</li>
+            <li>No parties from the 2nd weekend of December to the 2nd weekend of February. The field is used for youth winter leagues.</li>
+            <li>Shin guards required for everyone playing, no exceptions. Turf shoes or flats, no molded cleats.</li>
+            <li>No smoking, glass containers or gum in the arena.</li>
+            <li>Beer is sold on site for adults. Please do not bring your own alcohol.</li>
+            <li>Corporate and team events welcome. Ask us about your group.</li>
+          </ul>
+          <div class="party-video">
+            <button class="video" type="button" data-yt="_5qdsKLkQlg"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">Kids birthday parties at Marietta Indoor Sports</span></button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="block-title" id="request">Request a date</h3>
+      <div class="card">
+        <form class="request" id="partyForm" novalidate>
+          <div class="row">
+            <label>Package
+              <select id="partyPkg" required></select>
+            </label>
+            <label>Number of kids
+              <input type="number" id="partyKids" min="1" max="80" inputmode="numeric" required>
+            </label>
+          </div>
+          <div class="row">
+            <label>Date<input type="date" id="partyDate" required></label>
+            <label>Start time
+              <select id="partyTime" required></select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Your name<input type="text" id="partyName" autocomplete="name" required></label>
+            <label>Phone<input type="tel" id="partyPhone" autocomplete="tel" required></label>
+          </div>
+          <div class="row">
+            <label>Email (optional)<input type="email" id="partyEmail" autocomplete="email"></label>
+            <label>Event type
+              <select id="partyType"><option>Birthday party</option><option>Corporate or team event</option></select>
+            </label>
+          </div>
+          <label>Anything we should know? (optional)<textarea id="partyNotes" placeholder="Birthday child's name and age, add-ons you want, questions"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input type="text" id="partyHp" tabindex="-1" autocomplete="off"></label>
+          <div class="estimate" id="partyEstimate">Pick a package to see your total and deposit.</div>
+          <p class="note" id="dateNote">Parties are on Saturdays and Sundays.</p>
+          <button class="btn" type="submit">Send request</button>
+          <p class="note">We call you back to confirm the date and take the deposit. Prefer to talk now? Call <a href="tel:+17704191125" style="color:var(--lime)">770-419-1125</a>.</p>
+          <div class="ok" id="partyOk" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <div class="eyebrow">Rules</div>
+      <h2>Facility and league rules</h2>
+      <p class="sub">Team managers: you are responsible for knowing these rules, keeping your team informed and tracking your players' cards. A condensed version is posted at the arena. Rules may change without notice.</p>
+      <div class="rules-list">
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span><span>Facility rules</span><small>Everyone in the building</small></summary>
+          <div class="body">
+            <ul>
+              <li>You use the facility at your own risk. The property owners, league operators, officers, owners and staff of Marietta Indoor Sports are not liable for injuries or accidents. See the liability waiver and the signs in the building.</li>
+              <li>Play in the spirit of good sportsmanship, on and off the field. No alcohol or drug use before playing.</li>
+              <li>Report anything you lose or find to staff right away. We are not responsible for lost items.</li>
+              <li>No alcohol, smoking, glass containers or gum in the arena. Beer must be bought on site to drink on the premises.</li>
+              <li>No food, drinks, spitting or abusive language on the field.</li>
+              <li>All play follows the Marietta Indoor Sports rules on this page.</li>
+              <li>We reserve the right to refuse play or service to anyone. If an official asks you to leave the arena, you must leave.</li>
+              <li>We have a small first-aid kit. Teams should bring their own.</li>
+            </ul>
+            <h4>Who plays here</h4>
+            <ul>
+              <li>We welcome teams from businesses, schools, cities, police and fire departments, church groups, fraternities, sororities and other organizations.</li>
+              <li>Want to start a special interest team, including teams for players with disabilities? Talk to management.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span>Waivers, fees and equipment</span><small>Before you play</small></summary>
+          <div class="body">
+            <h4>Waiver</h4>
+            <ul><li>No one may play in any league game, practice, tournament, clinic, pick-up game or other activity until a signed liability waiver and release form is on file.</li></ul>
+            <h4>League registration and fees</h4>
+            <ul>
+              <li>A non-refundable deposit secures your team's place. It is refunded only if we cannot offer your team a place in a suitable division. Teams that cancel lose the deposit.</li>
+              <li>Pay in full before the first game. A $15 fine applies for every week a payment is late.</li>
+              <li>Teams that drop out or are disqualified lose their registration fees.</li>
+              <li>Returning teams may get first pick for the next season. About a month before each season, registration opens to new teams, first come, first served.</li>
+              <li>Teams with unpaid fees cannot re-register until they pay. Re-registering teams are placed by availability and past results.</li>
+            </ul>
+            <h4>Equipment</h4>
+            <ul>
+              <li>Indoor turf or flat-soled shoes only. No molded or screw-in cleats.</li>
+              <li>Matching colored jerseys, plus an alternate set.</li>
+              <li>Shin guards required, fully covered by socks.</li>
+              <li>Goalkeepers wear a color different from both teams and the referee.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><span>Rosters and eligibility</span><small>Adds, divisions, ID</small></summary>
+          <div class="body">
+            <ul>
+              <li>Turn in your roster before the first league game. Changes are allowed until the 3rd game.</li>
+              <li>Every player must play in at least one of the first three games to be eligible for the season. Games played with an ineligible player are forfeited.</li>
+              <li>After that, a player can only be added to replace an injured player who comes off the roster for the rest of the season, with a doctor's note. Management may allow one added player for $25. No one can be added after week 3.</li>
+              <li>A player may be on only one roster per division and league, but may play in more than one division or league.</li>
+              <li>A lower-division team may field no more than 4 players from upper divisions.</li>
+              <li>Players must show ID when asked. Management may move a player who is too advanced for a division, to keep it fair.</li>
+              <li>Managers and players must track their own card count. Not doing so can lead to suspensions and forfeits.</li>
+            </ul>
+            <h4>Referees</h4>
+            <ul>
+              <li>Referees have complete authority. Their decisions on points of fact are final.</li>
+              <li>Referees are independent contractors, not Marietta Indoor Sports employees. We review officiating regularly.</li>
+              <li>Send comments or complaints about officials in writing, with the facts. Please do not discuss officiating with staff during or right after your game.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg></span><span>Cards, suspensions and fines</span><small>Red, yellow, blue</small></summary>
+          <div class="body">
+            <h4>Red card</h4>
+            <ul>
+              <li>The team plays a player short for the rest of that game.</li>
+              <li>The player or coach sits out the next game day and may not play for any other team until the suspension is served. A red card in the last game of a season carries over to the first game of the next season they register for.</li>
+              <li>Foul and abusive language, or a second yellow card in a game: suspended as above.</li>
+              <li>Violent conduct (spitting, threatening, continued rough play and similar): suspended as above plus one more game, and possibly more as management decides.</li>
+              <li>Second red card within a year: at least 2 games and a $35 fine. Third red card within a year: banned from Marietta Indoor Sports.</li>
+              <li>Every red card can carry a fine, based on how serious it was.</li>
+              <li>Red-carded players must come to the office to have a photo taken for the record. Refusing means more suspension and a fine.</li>
+              <li>Assaulting an official, including an attempt that comes close, means a ban from all Marietta Indoor Sports activities. Police will be called.</li>
+              <li>A coach who cannot control a player after a red card is also suspended.</li>
+            </ul>
+            <h4>Yellow card</h4>
+            <ul>
+              <li>2 minutes off the field. The team plays a player short (a power play).</li>
+              <li>If the other team scores, the team can go back to full strength, but the carded player still sits the full 2 minutes.</li>
+              <li>Two yellow cards in a game equal a red card. Three yellow cards in league games in one season: suspended as for a red.</li>
+            </ul>
+            <h4>Blue card</h4>
+            <ul><li>For spitting on the field, and for distracting or crowding a kick-in. 2 minutes off, the same as a yellow.</li></ul>
+            <h4>Fighting and team discipline</h4>
+            <ul>
+              <li>Zero tolerance. Anyone fighting is ejected and suspended for at least 2 games, up to permanently. Threatening or stalking anyone means ejection and a police report.</li>
+              <li>Bench clearing: if any player comes onto the field to break up or join a fight, the team is fined $50, must pay before playing again and goes on probation.</li>
+              <li>Probation lasts two months. Any incident in that time, major or minor, can remove the team, with no refund.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Standings, game days and divisions</span><small>Points and tiebreakers</small></summary>
+          <div class="body">
+            <div class="pts-table"><span>Win <b>3</b></span><span>Tie <b>1</b></span><span>Loss <b>0</b></span><span>Shutout <b>+1</b></span></div>
+            <ul>
+              <li>League games tied after regulation stay tied. Playoff ties go straight to penalty kicks.</li>
+              <li>Teams level on points at the end of the season are separated by: 1. head-to-head result, 2. most goals for, 3. fewest goals against.</li>
+              <li>The top 3 and bottom 3 teams in a division each session can be moved up or down. Management may adjust divisions to keep competition even.</li>
+              <li>Each division has a main game night, but may play on other days depending on the season length, the number of teams and holidays.</li>
+              <li>No games on New Year's Day, Easter, July 4th, Thanksgiving Thursday and Friday, Christmas Eve, Christmas Day or the week between Christmas and New Year's Eve.</li>
+              <li>Online schedules are a guide. The arena keeps the official schedule.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span>Make-ups, forfeits and protests</span><small>Fees and deadlines</small></summary>
+          <div class="body">
+            <h4>Rescheduling</h4>
+            <ul>
+              <li>Ask in writing at least one week before the game and pay $25. Otherwise the game is a forfeit.</li>
+              <li>If a team cannot play, the other team may accept a 4-0 forfeit win, or both teams can agree to a make-up from times the office offers. Team managers pick one.</li>
+              <li>A rescheduled game cannot be rescheduled again.</li>
+            </ul>
+            <h4>Forfeits</h4>
+            <ul>
+              <li>A team without the minimum number of players 4 minutes in (19:59 left in the first half) forfeits.</li>
+              <li>Short of players at the start: the clock runs and the other team gets a goal for every minute. After 4 goals the game is a forfeit and the clock stops.</li>
+              <li>Fines per season: 1st forfeit $15, 2nd forfeit $30, 3rd forfeit removes the team from the season and loses its re-registration priority.</li>
+              <li>Pay forfeit fines before your next game. Teams with forfeits lose any registration discount next season. If both teams forfeit, no one gets points.</li>
+            </ul>
+            <h4>Protests</h4>
+            <ul>
+              <li>Say in writing right after the game that you intend to protest. Then file a written protest with a $20 fee (refunded if upheld) within 48 hours.</li>
+              <li>Only violations of the published laws of the game, rules or facility guidelines can be protested. Video is not accepted as evidence.</li>
+              <li>A protest about an illegal player must be raised with the referee before that player leaves the field.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-whistle"/></svg></span><span>Rules of the game</span><small>How indoor is played here</small></summary>
+          <div class="body">
+            <h4>Field, ball and players</h4>
+            <ul>
+              <li>Size 5 ball for adults and U14 to U18. Size 4 ball for U12 and younger.</li>
+              <li>6 players a side, one a goalkeeper. At least 4 to start and continue. Rosters up to 12.</li>
+            </ul>
+            <h4>Game length</h4>
+            <ul>
+              <li>Two 24-minute halves with a 2-minute halftime. The clock stops only for serious injuries.</li>
+              <li>Time is added to take a penalty kick at the end of a half. Playoff games may be shorter (see the schedule).</li>
+            </ul>
+            <h4>Kick-offs and restarts</h4>
+            <ul>
+              <li>Home team kicks off the first half, visitors the second. Kick-off also restarts play after a goal.</li>
+              <li>You can score directly from a kick-off, and the ball does not have to go forward.</li>
+              <li>5 seconds to put the ball back in play.</li>
+            </ul>
+            <h4>Goalkeepers</h4>
+            <ul>
+              <li>Outdoor FIFA back-pass rules apply.</li>
+              <li>The keeper may slide only when the ball is inside the penalty box.</li>
+              <li>No punts or drop kicks. The keeper may throw the ball over midfield in the air.</li>
+              <li>After a shot, the keeper has 5 seconds to get the ball out of the goalkeeper area. A ball played back to the keeper from the defensive third (the penalty spot) must also be played out within 5 seconds. Otherwise the other team gets the ball. (Added September 10, 2024.)</li>
+            </ul>
+            <h4>Substitutions</h4>
+            <ul>
+              <li>Unlimited substitutions on the fly, in and out within 3 yards of the midfield line by tagging.</li>
+              <li>Any player can swap with the goalkeeper at a stoppage, after telling the referee.</li>
+              <li>Substitutes stay in the bench area.</li>
+            </ul>
+            <h4>Out of bounds and kick-ins</h4>
+            <ul>
+              <li>The ball is out when it fully crosses the sideline or end line, or touches the overhead netting. A ball that hits the ceiling net is placed on the sideline for a kick-in.</li>
+              <li>Play restarts with a kick-in, corner kick or goal kick. A kick-in cannot go directly into the goal.</li>
+              <li>Kick-in offenses (added November 28, 2023): if the kicker touches the ball again before another player does, the other team gets an indirect free kick. A handball by the kicker gives a direct free kick, or a penalty kick inside the kicker's own penalty area (an indirect free kick if the kicker is the goalkeeper).</li>
+              <li>An opponent who distracts or blocks the kicker, or comes closer than 5 meters, gets a blue card. A defender walking away naturally who is hit by the ball: play on.</li>
+              <li>A teammate who steps off the field to fool an opponent or gain position: kick-in to the other team and a caution. Kick-in not taken within 5 seconds, or any other offense: kick-in to the other team.</li>
+            </ul>
+            <h4>Fouls and free kicks</h4>
+            <ul>
+              <li>FIFA rules apply to all fouls: kicking, pushing, tripping, hand balls and so on.</li>
+              <li>No sliding (anything other than your feet on the ground). Goalkeepers may slide inside the penalty box.</li>
+              <li>After 5 team fouls in a half, every foul gives a penalty kick from the 2nd mark, with no wall. Fouls reset at halftime.</li>
+              <li>On free kicks, the ball is live once it moves off the kicker's foot. Opponents stand 5 yards (15 feet) back, and refusing can earn a yellow card. The kicker cannot touch it again until someone else does. Take it within 5 seconds of the signal or the other team gets it.</li>
+              <li>Direct kicks: corner kicks, penalty kicks, kick-offs, hand balls, sliding, goal kicks and tripping. All other kicks are indirect.</li>
+            </ul>
+            <h4>Penalty kicks and shoot-outs</h4>
+            <ul>
+              <li>Taken from the spot at the top of the goalkeeper's area. Only the goalkeeper may be in the penalty area.</li>
+              <li>Playoff ties: no overtime. Best of 4 kicks each, then sudden death with more players. Only players on the field at the end of the game may shoot.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="rule">
+          <summary><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mixed"/></svg></span><span>Coed rules</span><small>Added for coed teams</small></summary>
+          <div class="body">
+            <ul>
+              <li>Coed teams must have 2 women on the field at all times. A female goalkeeper counts. Without 2, the team plays a player short.</li>
+              <li>A goal scored by a woman counts as 2 goals. Own goals count as 1.</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="background:#fff">
+    <div class="wrap">
+      <div class="eyebrow">About us</div>
+      <h2>We live and breathe sports</h2>
+      <p class="sub">Marietta Indoor Sports is an indoor soccer and baseball facility serving Marietta and nearby cities, on Cobb Parkway and Highway 41 directly behind the Marietta Diner. We host leagues, rentals, camps, birthday parties and events.</p>
+      <div class="feats">
+        <div class="feat lift"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg></span><div><b>70 by 140 feet</b><span>Indoor turf field with a 23-foot ceiling</span></div></div>
+        <div class="feat lift"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg></span><div><b>GameDay Grass 3DH52</b><span>Turf that feels like grass</span></div></div>
+        <div class="feat lift"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-baseball"/></svg></span><div><b>5 baseball cages</b><span>Cages 1 to 3 are 14 by 35 feet. Cages 4 and 5 are 14 by 60 feet, used mostly as pitching tunnels.</span></div></div>
+        <div class="feat lift"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cake"/></svg></span><div><b>Party area</b><span>During parties, the cages turn into a party area where kids and parents sit down and eat.</span></div></div>
+        <div class="feat lift"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span><div><b>MLS Academy coaches</b><span>Training with the French Federation</span></div></div>
+        <div class="feat lift"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-beer"/></svg></span><div><b>Soccer shop and beer</b><span>Gear and accessories in our soccer shop. Licensed to serve beer; all beer must be bought here.</span></div></div>
+      </div>
+      <h3 class="block-title">Marietta Indoor Sports on Fox 5 and YouTube</h3>
+      <div class="videos">
+        <button class="video" type="button" data-yt="BFFt2Tn0zn0"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">Fox 5 morning segment</span></button>
+        <button class="video" type="button" data-yt="NRcFEtlozXU"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">Fox 5 afternoon segment</span></button>
+        <button class="video" type="button" data-yt="al8HmlpuzPo"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">Fox 5, 8 am, May 31, 2018</span></button>
+        <button class="video" type="button" data-yt="T4lh5DXIEnU"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">Pick-up soccer in Marietta</span></button>
+      </div>
+
+      <div class="info" style="margin-top:36px">
+        <div class="card">
+          <div class="eyebrow">Visit</div>
+          <h2 style="font-size:28px">316-B Cobb Pkwy<br>Marietta, GA 30060</h2>
+          <p class="sub" style="margin:8px 0 16px">Behind the Marietta Diner at Cobb Parkway and Highway 41.</p>
+          <div class="btn-row" style="margin-top:0">
+            <a class="btn" href="https://www.google.com/maps/place/Marietta+Indoor+Sports/@33.9443466,-84.5200081,17z" target="_blank" rel="noopener">Directions<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn ghost" href="mailto:mail@mariettaindoorsports.com">Email us</a>
+          </div>
+          <h3 style="font-size:17px;margin-top:22px">Hours</h3>
+          <table class="hours">
+            <tr><td>Mon to Fri</td><td>4 pm to 11 pm</td></tr>
+            <tr><td>Saturday</td><td>10 am to 5 pm</td></tr>
+            <tr><td>Sunday</td><td>By appointment only. Call to schedule.</td></tr>
+          </table>
+          <p class="small" style="font-size:14px;color:var(--muted);margin:8px 0 0">The pro shop and field rentals keep the same hours.</p>
+        </div>
+        <div class="card lift">
+          <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Contact</h3></div>
+          <ul class="contact ilist">
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><span>Office</span><a href="tel:+17704191125">770-419-1125</a></div></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span>Email</span><a href="mailto:mail@mariettaindoorsports.com">mail@mariettaindoorsports.com</a></div></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><div><span>Owner and manager</span>Shon Randles<br><a href="mailto:Shon@MariettaIndoorSports.com">Shon@MariettaIndoorSports.com</a></div></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><div><span>Emergencies or conflicts only</span><a href="tel:+16783628540">678-362-8540</a></div></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg></span><div><span>Fax</span>770-419-1124</div></li>
+          </ul>
+        </div>
+        <div class="card lift">
+          <div class="card-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>When you play here</h3></div>
+          <ul class="ilist">
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><span>Shin guards required, including at birthday parties. No exceptions.</span></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg></span><span>Turf shoes or flats. No outdoor or molded cleats.</span></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg></span><span>No smoking, glass containers or gum in the arena.</span></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-beer"/></svg></span><span>Beer is sold on site. Please do not bring alcohol; all beer must be bought here to drink on the premises.</span></li>
+            <li><span class="ico sm"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg></span><span>Everyone who plays needs a signed waiver on file.</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn ghost" href="#rules">All rules<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+
+      <div class="golive sample-only" id="golive" style="margin-top:36px">
+        <div class="eyebrow" style="color:#8a6d00">For Shon: switching it on</div>
+        <h3>Everything above is your own content, rewritten and organized, with your logo redrawn.</h3>
+        <p class="small" style="color:var(--ink)">League games, standings and suspensions update themselves from EZLeagues, so your staff do nothing new. Bookings and registration still go through EZFacility. To go live, I need answers to these:</p>
+        <ol>
+          <li>Adult league deposit: $180 (league pages) or $200 (rules page)?</li>
+          <li>Field size: 70 by 140 feet (About page) or 140 by 66 (rules page)?</li>
+          <li>Party cancellations: is the deposit lost, or is it a credit with 2 weeks notice?</li>
+          <li>Youth winter 2026/2027: start dates, sign-up deadline and the online sign-up links.</li>
+          <li>Batting cage price per hour, and are pick-up soccer, camps and the French Federation coach training still running?</li>
+          <li>Main phone: 770-419-1125 (website) or 678-362-8540 (Facebook, and "emergencies only" on the website)? And prices for lacrosse and flag football rentals.</li>
+          <li>Where party requests should go (email, text or both).</li>
+          <li>Are you OK with a refreshed logo (same orange, blue and ball, just cleaner lines)? If not, no problem, we keep your current one or change it however you like. Photos of the field, the cages and a party would help too.</li>
+        </ol>
+        <p class="small" style="color:var(--ink)">Then I point mariettaindoorsports.com at the new site, keep your email working and redirect your old page addresses.</p>
+        <div class="btn-row"><a class="btn" href="handover.html">Handover and care guide<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" aria-label="Marietta Indoor Sports, home"><svg class="mark" aria-hidden="true"><use href="#mis-mark"/></svg><span class="wm" aria-hidden="true"><span class="w1">MARIETTA</span><span class="w2"><span>INDOOR SP<svg class="o"><use href="#mis-o"/></svg>RTS</span></span></span></a>
+      <p class="tagline">We live and breathe sports!</p>
+      <p>316-B Cobb Pkwy, Marietta, GA 30060<br>Behind the Marietta Diner at Cobb Parkway and Highway 41</p>
+      <p><a href="tel:+17704191125">770-419-1125</a> &middot; <a href="mailto:mail@mariettaindoorsports.com">mail@mariettaindoorsports.com</a></p>
+    </div>
+    <div>
+      <h4>Play</h4>
+      <ul>
+        <li><a href="https://14430.ezfacility.com/" target="_blank" rel="noopener">Book the field</a></li>
+        <li><a href="#leagues">Leagues</a></li>
+        <li><a href="#parties">Birthday parties</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#visit">Visit and contact</a></li>
+        <li><a href="https://www.facebook.com/p/Marietta-Indoor-Sports-100064791816044/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <ul>
+        <li>Mon to Fri: 4 pm to 11 pm</li>
+        <li>Saturday: 10 am to 5 pm</li>
+        <li>Sunday: by appointment</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>&copy; <span id="yr">2026</span> Marietta Indoor Sports</span>
+    <span class="built">Site built by <svg class="pl-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#195e46"/><g stroke="#d2f0b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 18 11 6 11-6"/><path class="top" d="m16 7 11 6-11 6-11-6 11-6Z"/></g></svg><b>ProcessLayer</b></span>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="#top" data-sec="top"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg><span>Home</span></a>
+  <a href="#rent" data-sec="rent"><svg class="i" aria-hidden="true"><use href="#i-field"/></svg><span>Rentals</span></a>
+  <a href="#leagues" data-sec="leagues"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg><span>Leagues</span></a>
+  <a href="#parties" data-sec="parties"><svg class="i" aria-hidden="true"><use href="#i-cake"/></svg><span>Parties</span></a>
+  <a href="#rules" data-sec="rules visit"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Info</span></a>
+</nav>
+
+<script src="data/ezleagues.js"></script>
+<script>
+  // Site settings. partyEndpoint: URL that accepts the party request as JSON (set at launch).
+  // Without it, the live site opens an email to the front desk instead.
+  const MIS_CONFIG = { partyEndpoint: '', partyEmail: 'mail@mariettaindoorsports.com' };
+  const SAMPLE = document.documentElement.dataset.mode === 'sample';
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TROPHY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#8a6d00" aria-hidden="true"><path d="M6 2h12v3h3v3a5 5 0 0 1-5 5h-.3A6 6 0 0 1 13 16v3h4v3H7v-3h4v-3a6 6 0 0 1-2.7-3H8a5 5 0 0 1-5-5V5h3V2zm0 5H5v1a3 3 0 0 0 1 2.2V7zm12 0v3.2A3 3 0 0 0 19 8V7h-1z"/></svg>';
+
+  // League colors, keyed by EZLeagues division name.
+  const LEAGUE_COLORS = {
+    'Mens Masters (Upper)': '#0f6b45', 'Mens Masters (Lower)': '#0e7490', 'Mens Over 35': '#b45309',
+    'Mens Division II (Monday)': '#1d4ed8', 'Mens Division III (Sunday)': '#7c3aed',
+  };
+  const leagueColor = (div) => LEAGUE_COLORS[div] || '#0f5132';
+
+  // Team badge: a shield in a color picked from the team name, with the team's initials.
+  // Stand-in until teams send real logos.
+  const CREST_COLORS = ['#c0392b', '#1f6feb', '#0f7b52', '#8e44ad', '#d35400', '#16808a', '#b7950b', '#2c3e50', '#c2185b', '#5d4037', '#3949ab', '#00897b'];
+  const crest = (name) => {
+    let h = 0;
+    for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const c = CREST_COLORS[h % CREST_COLORS.length];
+    const words = name.replace(/\b(F\.?C|C\.?F|S\.?C)\b\.?/gi, '').trim().split(/[\s.]+/).filter(Boolean);
+    let ini = words.length > 1 ? words[0][0] + words[1][0] : (words[0] || name).slice(0, /^[A-Z]{3}$/.test(words[0]) ? 3 : 2);
+    ini = ini.toUpperCase();
+    return '<svg class="crest" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 30 6v11c0 9-7 15-14 18C9 32 2 26 2 17V6z" fill="' + c + '"/>'
+      + '<path d="M16 1 2 6v11c0 9 7 15 14 18z" fill="#fff" opacity=".13"/><path d="M5 8.2 16 4.3l11 3.9" stroke="#fff" stroke-opacity=".35" fill="none"/>'
+      + '<text x="16" y="22.5" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-weight="800" font-size="' + (ini.length > 2 ? 9 : 11) + '" fill="#fff">' + esc(ini) + '</text></svg>';
+  };
+  const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+
+  // Last season's adult champions, keyed by EZLeagues division name, checked against the
+  // EZLeagues playoff results. Update after each final.
+  const EZ = 'https://mariettaindoorsports.ezleagues.ezfacility.com/leagues/';
+  const CHAMPS = {
+    'Mens Masters (Upper)': { season: 'Summer 2026', team: 'Lobos', url: EZ + '471344.aspx' },
+    'Mens Masters (Lower)': { season: 'Summer 2026', team: 'Civic Academy', url: EZ + '471342.aspx' },
+    'Mens Over 35': { season: 'Summer 2026', team: 'Callejeros FC', url: EZ + '471343.aspx' },
+    'Mens Division II (Monday)': { season: 'Summer 2026', team: 'Lebron Hub', note: '2-time Division I/II champions', url: EZ + '471341.aspx' },
+    'Mens Division III (Sunday)': { season: 'Summer 2026', team: 'Marietta FC', note: '3 in a row', url: EZ + '471340.aspx' },
+  };
+
+  // Live leagues, from data/ezleagues.js (written by tools/sync-ezleagues.mjs from the public EZLeagues site).
+  (function () {
+    const D = window.MIS_LEAGUES;
+    const stamp = document.getElementById('leagueStamp');
+    if (!D || !D.leagues) { stamp.textContent = 'League data is not available right now. Call 770-419-1125 for game times.'; return; }
+
+    const ymd = (d) => d.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    const asDate = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, 12)); };
+    const fmtDay = (s, opts) => asDate(s).toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, opts));
+    const addDays = (s, n) => { const d = asDate(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const nice = (name) => name.replace(/^Mens\b/, "Men's");
+    const today = ymd(new Date());
+    const playing = D.leagues.filter((l) => l.state === 'playing');
+    const signup = D.leagues.filter((l) => l.state === 'registering');
+
+    // Ticker: today's games, then the latest results from every league.
+    const items = [];
+    playing.forEach((l) => {
+      const short = nice(l.division).replace("Men's ", '');
+      l.games.filter((g) => g.date === today && g.homeScore == null).forEach((g) => items.push({ k: 0, d: g.date,
+        html: '<em>' + esc(short) + ', today ' + esc(g.time) + '</em><b>' + esc(g.home) + '</b> vs <b>' + esc(g.away) + '</b>' }));
+      const ld = [...new Set(l.games.filter((g) => g.date < today && g.homeScore != null).map((g) => g.date))].sort().at(-1);
+      if (ld) l.games.filter((g) => g.date === ld && g.homeScore != null).forEach((g) => items.push({ k: 1, d: ld,
+        html: '<em>' + esc(short) + ', final ' + fmtDay(ld, { month: 'short', day: 'numeric' }) + '</em><b>' + esc(g.home) + '</b><span class="sc">' + g.homeScore + ' - ' + g.awayScore + '</span><b>' + esc(g.away) + '</b>' }));
+    });
+    items.sort((a, b) => a.k - b.k || b.d.localeCompare(a.d));
+    if (items.length) {
+      const row = items.map((it) => '<span class="ticker-item">' + it.html + '</span>').join('');
+      const mv = document.getElementById('tickerMove');
+      mv.innerHTML = row + '<span style="display:contents" aria-hidden="true">' + row + '</span>';
+      mv.style.setProperty('--dur', Math.max(30, items.length * 5) + 's');
+      document.getElementById('ticker').hidden = false;
+    }
+
+    const updated = new Date(D.fetchedAt).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    stamp.innerHTML = '<span class="live"></span>Live from our league system. Updated ' + esc(updated) + '.';
+
+    // This week: one card per league night in the next 7 days.
+    const end = addDays(today, 6);
+    const nights = [];
+    playing.forEach((l) => {
+      const byDate = {};
+      l.games.filter((g) => g.date >= today && g.date <= end).forEach((g) => { (byDate[g.date] = byDate[g.date] || []).push(g); });
+      Object.keys(byDate).forEach((date) => nights.push({ date, league: l, games: byDate[date] }));
+    });
+    nights.sort((a, b) => a.date.localeCompare(b.date));
+    if (nights.length) {
+      document.getElementById('weekBlock').hidden = false;
+      const nowET = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+      const nowMin = nowET.getHours() * 60 + nowET.getMinutes();
+      const toMin = (t) => { const m = /(\d+):(\d+)\s*([AP]M)/i.exec(t || ''); return m ? (Number(m[1]) % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0)) * 60 + Number(m[2]) : null; };
+      const inText = (mins) => mins < 60 ? 'in ' + mins + ' min' : 'in ' + Math.floor(mins / 60) + ' h' + (mins % 60 ? ' ' + (mins % 60) + ' min' : '');
+      const total = nights.reduce((n, x) => n + x.games.length, 0);
+      document.getElementById('weekSub').textContent = total + ' games over the next 7 days, ' + nights.length + ' league nights.';
+      document.getElementById('weekList').innerHTML = nights.map((n) => {
+        const isToday = n.date === today;
+        const lc = leagueColor(n.league.division);
+        const rank = {};
+        n.league.standings.forEach((t, k) => { rank[t.team] = k + 1; });
+        let nextMarked = false;
+        const games = n.games.map((g) => {
+          const start = toMin(g.time);
+          let cls = '', badge = '';
+          if (g.homeScore != null) { cls = 'final'; badge = 'Final'; }
+          else if (isToday && start != null && nowMin >= start && nowMin < start + 50) { cls = 'live'; badge = 'Playing now'; }
+          else if (isToday && start != null && nowMin >= start + 50) { badge = 'Score coming'; }
+          else if (isToday && start != null && !nextMarked) { cls = 'next'; badge = start - nowMin > 180 ? 'Tonight' : 'Up next, ' + inText(start - nowMin); nextMarked = true; }
+          const side = (team, mine, theirs) => {
+            const res = mine == null ? '' : mine > theirs ? ' won' : mine < theirs ? ' lost' : '';
+            const r = rank[team];
+            return '<div class="side' + res + '">' + crest(team) + '<span class="nm">' + esc(team) + (r ? '<span class="rk">' + ordinal(r) + ' in the table</span>' : '') + '</span>'
+              + (mine != null ? '<span class="sc">' + mine + '</span>' : '') + '</div>';
+          };
+          return '<div class="game ' + cls + '" data-home="' + esc(g.home) + '" data-away="' + esc(g.away) + '"><div class="gtime"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>' + esc(g.time || 'Time to come')
+            + (badge ? '<span class="badge">' + esc(badge) + '</span>' : '') + '</div>'
+            + side(g.home, g.homeScore, g.awayScore) + side(g.away, g.awayScore, g.homeScore) + '</div>';
+        }).join('');
+        const d = asDate(n.date);
+        return '<div class="night' + (isToday ? ' today' : '') + '" style="--lc:' + lc + '" data-li="' + playing.indexOf(n.league) + '" tabindex="0" role="button" aria-label="Show the ' + esc(nice(n.league.division)) + ' standings">'
+          + '<div class="night-head"><div class="datebox"><span>' + fmtDay(n.date, { weekday: 'short' }) + '</span><b>' + d.getUTCDate() + '</b><span>' + fmtDay(n.date, { month: 'short' }) + '</span></div>'
+          + '<div><h4>' + fmtDay(n.date, { weekday: 'long' }) + (isToday ? '<span class="tag">Today</span>' : '') + '</h4>'
+          + '<div class="lg"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>' + esc(nice(n.league.division)) + '</div>'
+          + '<div class="venue"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>' + esc(n.games[0].venue || 'Main Field') + ' &middot; ' + n.games.length + ' games</div></div></div>'
+          + '<div class="games">' + games + '</div></div>';
+      }).join('');
+      const list = document.getElementById('weekList');
+      const prev = document.getElementById('weekPrev'), next = document.getElementById('weekNext');
+      const step = () => (list.firstElementChild ? list.firstElementChild.getBoundingClientRect().width + 16 : 300);
+      const sync = () => { prev.disabled = list.scrollLeft < 8; next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 8; };
+      prev.addEventListener('click', () => list.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => list.scrollBy({ left: step(), behavior: 'smooth' }));
+      list.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+
+      // Click a day or a game to see that league's table, with the clicked game's two teams highlighted.
+      const dlg = document.createElement('dialog');
+      dlg.className = 'stdlg';
+      dlg.setAttribute('aria-label', 'League standings');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+      const openStandings = (night, game) => {
+        const card = document.querySelectorAll('.lcard')[Number(night.dataset.li)];
+        if (!card) return;
+        const hi = game ? [game.dataset.home, game.dataset.away] : [];
+        const table = card.querySelector('table.stand').cloneNode(true);
+        table.querySelectorAll('tr[data-more]').forEach((r) => { r.hidden = false; });
+        table.querySelectorAll('tbody tr').forEach((r) => { if (hi.includes(r.querySelector('.tm').dataset.team)) r.classList.add('hl'); });
+        dlg.style.setProperty('--lc', getComputedStyle(night).getPropertyValue('--lc'));
+        dlg.innerHTML = '<div class="stdlg-head"><div><h3>' + card.querySelector('h3').innerHTML + '</h3><p>' + card.querySelector('.meta').innerHTML + '</p></div>'
+          + '<button type="button" data-close aria-label="Close">&times;</button></div>'
+          + (hi.length ? '<p class="stdlg-note">Highlighted: ' + hi.map(esc).join(' vs ') + '</p>' : '')
+          + '<div class="stdlg-body"></div><p class="stdlg-key">Arrows show places gained or lost since the last game night.</p>';
+        dlg.querySelector('.stdlg-body').appendChild(table);
+        dlg.showModal();
+      };
+      list.addEventListener('click', (e) => {
+        const night = e.target.closest('.night');
+        if (night) openStandings(night, e.target.closest('.game'));
+      });
+      list.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('night')) { e.preventDefault(); openStandings(e.target, null); }
+      });
+    }
+
+    // Suspensions: red-card posts whose "can't play" date has not passed yet.
+    const why = { DOGSO: 'denied an obvious goal-scoring chance', '2YC': 'two yellow cards', VC: 'violent conduct', SFP: 'serious foul play', DH: 'deliberate handball' };
+    const susp = (D.news || []).map((n) => {
+      const m = n.title.match(/can.?t play\s+(\d{1,2})\/(\d{1,2})\/(\d{2,4})/i);
+      if (!/red card/i.test(n.title) || !m) return null;
+      const y = m[3].length === 2 ? '20' + m[3] : m[3];
+      return { until: y + '-' + m[1].padStart(2, '0') + '-' + m[2].padStart(2, '0'), lines: n.lines };
+    }).filter((s) => s && s.until >= today);
+    if (susp.length) {
+      document.getElementById('suspendBlock').hidden = false;
+      document.getElementById('suspendList').innerHTML = susp.map((s) => s.lines.map((line) => {
+        const r = line.match(/\(([^)]+)\)\s*$/);
+        const code = r ? r[1].trim().toUpperCase() : '';
+        const text = r ? line.slice(0, r.index).trim() : line;
+        const reason = code ? ' <span class="why">(' + esc(why[code] || code) + ')</span>' : '';
+        return '<div class="item">' + esc(text) + reason + '. Out for ' + fmtDay(s.until, { weekday: 'short', month: 'short', day: 'numeric' }) + '.</div>';
+      }).join('')).join('');
+    }
+
+    // Next season sign-ups.
+    if (signup.length) {
+      const starts = signup.map((l) => l.firstGame).filter(Boolean).sort();
+      document.getElementById('signupBlock').hidden = false;
+      document.getElementById('signupTitle').textContent = signup[0].season + ' leagues';
+      document.getElementById('signupSub').textContent = starts.length
+        ? 'Seasons start ' + fmtDay(starts[0], { month: 'short', day: 'numeric' }) + (starts.length > 1 && starts.at(-1) !== starts[0] ? ' to ' + fmtDay(starts.at(-1), { month: 'short', day: 'numeric' }) : '') + '. Register your team online.'
+        : 'Register your team online.';
+      document.getElementById('signupList').innerHTML = signup.map((l) => {
+        const when = l.firstGame ? 'Starts ' + fmtDay(l.firstGame, { weekday: 'short', month: 'short', day: 'numeric' }) : 'Start date to come';
+        const href = l.registerUrl || 'tel:+17704191125';
+        return '<a href="' + esc(href) + '" target="_blank" rel="noopener"><b>' + esc(nice(l.division)) + '</b><span>' + esc(when) + (l.registerUrl ? '' : '. Call to register') + '</span></a>';
+      }).join('');
+    }
+
+    // One card per league in play: progress, defending champion, standings, last results.
+    if (playing.length) {
+      document.getElementById('adultLeagues').innerHTML = playing.map((l, i) => {
+        const dates = [...new Set(l.games.map((g) => g.date))];
+        const done = dates.filter((d) => d < today).length;
+        const pct = Math.round((done / dates.length) * 100);
+        const lastDate = [...dates].reverse().find((d) => d < today);
+        const last = lastDate ? l.games.filter((g) => g.date === lastDate && g.homeScore != null) : [];
+        const next = dates.find((d) => d >= today);
+        const nextSeason = signup.find((s) => s.division === l.division);
+        const c = CHAMPS[l.division];
+        const champ = c ? '<div class="champ">' + TROPHY + '<span><b>' + esc(c.season) + ' champions:</b> ' + esc(c.team) + (c.note ? ' (' + esc(c.note) + ')' : '')
+          + (c.url ? '. <a href="' + esc(c.url) + '" target="_blank" rel="noopener">See their playoff run</a>' : '') + '</span></div>' : '';
+        // Rank movement since the league's last game night: take that night's results off the
+        // official table, re-rank by points (ties keep today's official order), compare positions.
+        const lastNight = [...new Set(l.games.filter((g) => g.homeScore != null).map((g) => g.date))].sort().pop();
+        const before = {};
+        l.standings.forEach((t) => { before[t.team] = t.pts; });
+        l.games.filter((g) => g.date === lastNight && g.homeScore != null).forEach((g) => {
+          if (!(g.home in before) || !(g.away in before)) return;
+          if (g.homeScore > g.awayScore) before[g.home] -= 3;
+          else if (g.homeScore < g.awayScore) before[g.away] -= 3;
+          else { before[g.home] -= 1; before[g.away] -= 1; }
+        });
+        const wasRank = {};
+        l.standings.map((t, k) => ({ team: t.team, k })).sort((a, b) => before[b.team] - before[a.team] || a.k - b.k).forEach((t, k) => { wasRank[t.team] = k; });
+        const mv = (team, k) => {
+          const d = lastNight && l.standings.length ? wasRank[team] - k : 0;
+          if (!d) return '';
+          const up = d > 0, n = Math.abs(d);
+          return '<span class="mv ' + (up ? 'up' : 'down') + '" title="' + (up ? 'Up ' : 'Down ') + n + ' since last game night" aria-label="' + (up ? 'Up ' : 'Down ') + n + ' place' + (n > 1 ? 's' : '') + ' since last game night">'
+            + '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + (up ? 'M5 1 9 8H1z' : 'M5 9 1 2h8z') + '"/></svg>' + n + '</span>';
+        };
+        const rows = l.standings.map((t, k) => '<tr class="' + (k === 0 ? 'lead' : '') + '"' + (k >= 4 ? ' data-more hidden' : '') + '>'
+          + '<td><span class="tm" data-team="' + esc(t.team) + '">' + crest(t.team) + esc(t.team) + mv(t.team, k) + '</span></td><td>' + t.gp + '</td><td>' + t.w + '-' + t.l + '-' + t.t + '</td><td>' + (t.gd > 0 ? '+' : '') + t.gd + '</td><td class="pts">' + t.pts + '</td></tr>').join('');
+        return '<div class="card lcard" style="--lc:' + leagueColor(l.division) + '">'
+          + '<div class="lghead"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></span><div><h3>' + esc(nice(l.division)) + '</h3><p class="meta">' + esc(l.night ? l.night + 's' : '') + ' &middot; Week ' + Math.min(done + 1, dates.length) + ' of ' + dates.length
+          + (next ? ' &middot; Next game ' + fmtDay(next, { month: 'short', day: 'numeric' }) : '') + '</p></div></div>'
+          + '<div class="prog" aria-hidden="true"><i style="--w:' + pct + '%;width:' + pct + '%"></i></div>'
+          + champ
+          + '<table class="stand"><thead><tr><th>Team</th><th title="Games played">GP</th><th title="Wins, losses, ties">W-L-T</th><th title="Goal difference">GD</th><th title="Points">PTS</th></tr></thead><tbody>' + rows + '</tbody></table>'
+          + (l.standings.length > 4 ? '<button class="toggle" type="button" data-toggle="' + i + '">Show all ' + l.standings.length + ' teams</button>' : '')
+          + (last.length ? '<div class="results">Last results, ' + fmtDay(lastDate, { month: 'short', day: 'numeric' }) + ': ' + last.map((g) => '<b>' + esc(g.home) + ' ' + g.homeScore + ' - ' + g.awayScore + ' ' + esc(g.away) + '</b>').join(', ') + '</div>' : '')
+          + '<div class="links"><a class="btn ghost" href="' + esc(l.pageUrl) + '" target="_blank" rel="noopener">Full schedule</a>'
+          + (nextSeason && nextSeason.registerUrl ? '<a class="btn" href="' + esc(nextSeason.registerUrl) + '" target="_blank" rel="noopener">Sign up for ' + esc(nextSeason.season.split(' ')[0]) + '</a>' : '')
+          + '</div></div>';
+      }).join('');
+      document.querySelectorAll('[data-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+        const card = btn.closest('.lcard');
+        const hidden = card.querySelector('tr[data-more][hidden]');
+        card.querySelectorAll('tr[data-more]').forEach((r) => { r.hidden = !hidden; });
+        btn.textContent = hidden ? 'Show top 4' : 'Show all ' + card.querySelectorAll('tbody tr').length + ' teams';
+      }));
+    }
+  })();
+
+  // Open/closed badge from the posted hours, in Eastern time.
+  (function () {
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const day = now.getDay();
+    const h = now.getHours() + now.getMinutes() / 60;
+    const hours = { 1: [16, 23], 2: [16, 23], 3: [16, 23], 4: [16, 23], 5: [16, 23], 6: [10, 17] };
+    const fmt = (x) => (x > 12 ? x - 12 + ' pm' : x === 12 ? '12 pm' : x + ' am');
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    const today = hours[day];
+    if (today && h >= today[0] && h < today[1]) {
+      dot.classList.add('open');
+      text.textContent = 'Open now until ' + fmt(today[1]);
+    } else if (day === 0) {
+      text.textContent = 'Sundays by appointment. Call to schedule.';
+    } else if (today && h < today[0]) {
+      text.textContent = 'Opens today at ' + fmt(today[0]);
+    } else {
+      const next = day === 6 ? 'Monday 4 pm' : day === 5 ? 'Saturday 10 am' : 'tomorrow 4 pm';
+      text.textContent = 'Closed now. Opens ' + next;
+    }
+  })();
+
+  // League tabs.
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab.dataset.tab; });
+    });
+  });
+
+  // Videos: show the thumbnail, load YouTube only when someone presses play.
+  document.querySelectorAll('.video[data-yt]').forEach((btn) => {
+    const id = btn.dataset.yt;
+    btn.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg), linear-gradient(135deg, #0f5132, #0a3622)';
+    btn.setAttribute('aria-label', 'Play video: ' + btn.textContent.trim());
+    // The player opens in its own sheet, so no video frame ever sits in the page and catches scrolling.
+    btn.addEventListener('click', () => openVideo(id, btn.textContent.trim()));
+  });
+  const vdlg = document.createElement('dialog');
+  vdlg.className = 'vdlg';
+  vdlg.setAttribute('aria-label', 'Video player');
+  document.body.appendChild(vdlg);
+  const closeVideo = () => { vdlg.close(); };
+  vdlg.addEventListener('click', (e) => { if (e.target === vdlg || e.target.closest('[data-close]')) closeVideo(); });
+  vdlg.addEventListener('close', () => { vdlg.innerHTML = ''; });
+  function openVideo(id, title) {
+    vdlg.innerHTML = '<div class="vbar"><b>' + esc(title) + '</b><button type="button" data-close aria-label="Close video">&times;</button></div>'
+      + '<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" title="' + esc(title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    vdlg.showModal();
+  }
+
+  // App-style dock: highlight the section on screen.
+  (function () {
+    const links = [...document.querySelectorAll('.dock a[data-sec]')];
+    if (!links.length) return;
+    const order = ['rent', 'leagues', 'parties', 'rules', 'visit'].map((id) => document.getElementById(id)).filter(Boolean);
+    const update = () => {
+      const mark = window.innerHeight * 0.4;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let cur = 'top';
+      order.forEach((s) => { if (s.getBoundingClientRect().top <= mark) cur = s.id; });
+      if (atEnd) cur = 'visit';
+      links.forEach((a) => {
+        const on = a.dataset.sec.split(' ').includes(cur);
+        a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // Party packages, from the posted price list. hours = field time plus 30 minutes in the party area.
+  const PACKAGES = [
+    { key: 'pro', name: 'Pro', price: 500, kids: 30, field: '2 hours', hours: 2.5, pizzas: 5, drinks: '30 small Gatorades or sodas (Coke, Sprite), or unlimited small bottled water', coords: 2, deposit: 250 },
+    { key: 'elite', name: 'Elite', price: 400, kids: 25, field: '1 1/2 hours', hours: 2, pizzas: 4, drinks: '25 small Gatorades or sodas (Coke, Sprite), or unlimited small bottled water', coords: 1, deposit: 200 },
+    { key: 'academy', name: 'Academy', price: 350, kids: 20, field: '1 hour', hours: 1.5, pizzas: 4, drinks: '20 small Gatorades or sodas (Coke, Sprite), or 1 case of small bottled water', coords: 1, deposit: 175 },
+    { key: 'prime', name: 'Prime', price: 300, kids: 15, field: '1 hour', hours: 1.5, pizzas: 3, drinks: '15 small Gatorades or sodas (Coke, Sprite)', coords: 1, deposit: 150 },
+    { key: 'peewee', name: 'Pee-Wee', price: 250, kids: 10, field: '30 minutes', hours: 1, pizzas: 2, drinks: '10 small Gatorades or sodas (Coke, Sprite)', coords: 1, deposit: 125, note: 'Best for ages 2 to 6' },
+  ];
+  const EXTRA_KID = 15;
+  const money = (n) => '$' + n.toLocaleString('en-US');
+
+  const pkgSelect = document.getElementById('partyPkg');
+  document.getElementById('pkgList').innerHTML = PACKAGES.map((p) => '<div class="card pkg" data-key="' + p.key + '">'
+    + '<div class="tagrow">' + (p.note ? '<span class="ribbon">' + esc(p.note) + '</span>' : p.key === 'pro' ? '<span class="ribbon">Biggest party</span>' : '') + '</div>'
+    + '<div class="pkghead"><h3>' + esc(p.name) + '</h3><div class="price">' + money(p.price) + '</div></div><div class="kids">Up to ' + p.kids + ' kids, ' + money(EXTRA_KID) + ' each extra child</div>'
+    + '<ul class="ticks"><li>' + esc(p.field) + ' on the field</li><li>30 minutes in the party area</li><li>' + p.pizzas + ' large cheese pizzas</li><li>' + esc(p.drinks) + '</li>'
+    + '<li>' + (p.coords === 2 ? '2 game coordinators' : 'A game coordinator') + ' and a party attendant</li></ul>'
+    + '<div class="dep">' + money(p.deposit) + ' deposit, applied to your balance</div>'
+    + '<button class="pick" type="button" data-pick="' + p.key + '">Choose ' + esc(p.name) + '</button></div>').join('');
+  pkgSelect.innerHTML = '<option value="">Choose a package</option>' + PACKAGES.map((p) => '<option value="' + p.key + '">' + esc(p.name) + ', ' + money(p.price) + ', up to ' + p.kids + ' kids</option>').join('');
+
+  // Party form: weekends only, posted party hours, winter blackout, start times that fit the package.
+  const dateInput = document.getElementById('partyDate');
+  const timeSelect = document.getElementById('partyTime');
+  const kidsInput = document.getElementById('partyKids');
+  const note = document.getElementById('dateNote');
+  const estimate = document.getElementById('partyEstimate');
+  const ok = document.getElementById('partyOk');
+  const pad = (n) => String(n).padStart(2, '0');
+  dateInput.min = (() => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); })();
+  const nthWeekendStart = (year, month, n) => {
+    const d = new Date(year, month, 1);
+    while (d.getDay() !== 6) d.setDate(d.getDate() + 1);
+    d.setDate(d.getDate() + 7 * (n - 1));
+    return d;
+  };
+  const inBlackout = (d) => {
+    const y = d.getFullYear();
+    const decStart = nthWeekendStart(y, 11, 2);
+    const febEnd = nthWeekendStart(y, 1, 2); febEnd.setDate(febEnd.getDate() + 1);
+    return d >= decStart || d <= febEnd;
+  };
+  const clock = (x) => { const h = Math.floor(x); const m = x % 1 ? ':30' : ''; return (h > 12 ? h - 12 : h) + m + (h >= 12 ? ' pm' : ' am'); };
+  const chosen = () => PACKAGES.find((p) => p.key === pkgSelect.value);
+  const setTimes = (slots) => { timeSelect.innerHTML = slots.map((s) => '<option>' + s + '</option>').join(''); };
+  let timesOk = false;
+
+  const refreshTimes = () => {
+    timesOk = false;
+    if (!dateInput.value) { setTimes(['Pick a date first']); note.textContent = 'Parties are on Saturdays and Sundays.'; return; }
+    const [y, m, dd] = dateInput.value.split('-').map(Number);
+    const d = new Date(y, m - 1, dd);
+    const day = d.getDay();
+    if (day !== 0 && day !== 6) {
+      note.textContent = 'Parties run on Saturdays and Sundays. Pick a weekend date.';
+      setTimes(['Pick a weekend date']);
+    } else if (inBlackout(d)) {
+      note.textContent = 'Youth winter leagues use the field from the 2nd weekend of December to the 2nd weekend of February. Pick another date.';
+      setTimes(['Date not available']);
+    } else {
+      const open = day === 6 ? 11 : 12;
+      const p = chosen();
+      const len = p ? p.hours : 1;
+      const slots = [];
+      for (let t = open; t + len <= 18; t += 0.5) slots.push(clock(t) + (p ? ' to ' + clock(t + len) : ''));
+      note.textContent = (day === 6 ? 'Saturday parties: 11 am to 6 pm.' : 'Sunday parties: 12 pm to 6 pm.') + (p ? '' : ' Choose a package to see exact times.');
+      setTimes(slots);
+      timesOk = true;
+    }
+  };
+  const refreshEstimate = () => {
+    const p = chosen();
+    if (!p) { estimate.textContent = 'Pick a package to see your total and deposit.'; return; }
+    const kids = Number(kidsInput.value) || p.kids;
+    const extra = Math.max(0, kids - p.kids);
+    const total = p.price + extra * EXTRA_KID;
+    estimate.innerHTML = esc(p.name) + ' package ' + money(p.price) + (extra ? ' + ' + extra + ' extra ' + (extra === 1 ? 'child' : 'children') + ' at ' + money(EXTRA_KID) + ' = <b>' + money(total) + '</b>' : ' for up to ' + p.kids + ' kids')
+      + '. Deposit to hold the date: <b>' + money(p.deposit) + '</b>. Add-ons and tax not included.';
+  };
+  const markChosen = () => document.querySelectorAll('.pkg').forEach((c) => {
+    const on = c.dataset.key === pkgSelect.value;
+    c.classList.toggle('chosen', on);
+    const p = PACKAGES.find((x) => x.key === c.dataset.key);
+    c.querySelector('.pick').textContent = on ? 'Chosen' : 'Choose ' + p.name;
+  });
+  pkgSelect.addEventListener('change', () => { refreshTimes(); refreshEstimate(); markChosen(); });
+  kidsInput.addEventListener('input', refreshEstimate);
+  dateInput.addEventListener('change', refreshTimes);
+  document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+    pkgSelect.value = b.dataset.pick;
+    refreshTimes(); refreshEstimate(); markChosen();
+    document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => kidsInput.focus({ preventScroll: true }), 400);
+  }));
+  refreshTimes();
+
+  document.getElementById('partyForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const val = (id) => document.getElementById(id).value.trim();
+    const missing = [];
+    if (!chosen()) missing.push('a package');
+    if (!val('partyKids')) missing.push('the number of kids');
+    if (!timesOk) missing.push('a weekend date that is open');
+    if (!val('partyName')) missing.push('your name');
+    if (!val('partyPhone')) missing.push('a phone number');
+    ok.hidden = false;
+    if (missing.length) { ok.textContent = 'Please add ' + missing.join(', ') + '.'; return; }
+    if (val('partyHp')) return;
+    const p = chosen();
+    const req = {
+      type: val('partyType'), package: p.name + ' (' + money(p.price) + ')', kids: val('partyKids'),
+      date: dateInput.value, time: timeSelect.value, name: val('partyName'), phone: val('partyPhone'),
+      email: val('partyEmail'), notes: val('partyNotes'), estimate: estimate.textContent,
+    };
+    const when = asLongDate(req.date) + ', ' + req.time;
+    if (SAMPLE) {
+      ok.textContent = 'Preview: on the live site this request (' + req.package + ', ' + req.kids + ' kids, ' + when + ') goes straight to the front desk, and ' + req.name + ' gets a call back to confirm and take the deposit.';
+      return;
+    }
+    if (MIS_CONFIG.partyEndpoint) {
+      try {
+        const r = await fetch(MIS_CONFIG.partyEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
+        if (!r.ok) throw new Error(r.status);
+        ok.textContent = 'Thanks, ' + req.name + '. We got your request for ' + when + ' and will call you to confirm.';
+        f.reset(); refreshTimes(); refreshEstimate();
+      } catch (err) {
+        ok.textContent = 'Sorry, the request did not go through. Please call 770-419-1125.';
+      }
+      return;
+    }
+    const body = Object.entries(req).map(([k, v]) => k + ': ' + v).join('\n');
+    window.location.href = 'mailto:' + MIS_CONFIG.partyEmail + '?subject=' + encodeURIComponent('Party request, ' + when) + '&body=' + encodeURIComponent(body);
+    ok.textContent = 'Your email app should open with the request filled in. Press send, and we will call you to confirm.';
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Reveal on scroll (staggered within each group) and count-up prices.
+  (function () {
+    const sel = 'section .eyebrow, section h2, section .sub, .block-title, .card, .fact, .feat, details.rule, .night, .notice, .signup, .suspend, .videos .video, .golive';
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest('.hero') && !el.parentElement.closest(sel));
+    els.forEach((el) => {
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+      el.style.setProperty('--d', Math.min(Math.max(sibs.indexOf(el), 0), 5) * 0.08 + 's');
+      el.classList.add('reveal');
+    });
+    const countUp = (el) => {
+      const node = el && el.firstChild;
+      if (!node || node.nodeType !== 3 || el.dataset.counted) return;
+      const m = node.nodeValue.match(/^(\s*\$)([\d,]+)([\s\S]*)$/);
+      if (!m) return;
+      el.dataset.counted = '1';
+      const target = Number(m[2].replace(/,/g, ''));
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 900);
+        node.nodeValue = m[1] + Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US') + m[3];
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.matches('.fact')) countUp(e.target.querySelector('b'));
+      e.target.querySelectorAll('.price').forEach(countUp);
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -6% 0px' });
+    els.forEach((el) => io.observe(el));
+  })();
+
+  function asLongDate(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+</script>
+</body>
+</html>

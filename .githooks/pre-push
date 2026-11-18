@@ -1,0 +1,10 @@
+#!/bin/sh
+# Copyright (c) 2026 Hussein Elsayed. All rights reserved.
+# Nobody pushes straight to main or develop; they move only by merged pull requests.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/develop)
+      echo "Blocked: push your feature branch and open a PR instead of pushing ${remote_ref#refs/heads/}." >&2
+      exit 1 ;;
+  esac
+done

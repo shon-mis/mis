@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Hussein Elsayed">
+<title>Website Handover Guide | Marietta Indoor Sports</title>
+<link rel="icon" href="assets/mis-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --turf: #0f5132; --turf-2: #157347; --turf-dark: #0a3622; --lime: #c6f432;
+    --orange: #f37021; --blue: #1f4ea3;
+    --ink: #10181a; --muted: #55626a; --paper: #f5f7f4; --card: #fff; --line: #dfe5df;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; font-size: 15.5px; }
+  a { color: var(--turf-2); }
+  h1, h2, h3 { font-family: Archivo, Inter, sans-serif; line-height: 1.15; margin: 0; }
+  .wrap { width: min(920px, 100% - 32px); margin-inline: auto; }
+
+  header.cover { background: radial-gradient(circle at 85% 10%, var(--turf-2), var(--turf) 45%, var(--turf-dark)); color: #fff; padding: 40px 0 34px; }
+  .brandrow { display: flex; align-items: center; gap: 12px; }
+  .brandrow img { width: 54px; height: 54px; }
+  .w1 { font: italic 900 26px Archivo, sans-serif; color: var(--orange); line-height: 1; }
+  .w2 { display: inline-block; margin-top: 4px; background: var(--blue); color: #fff; font: 700 11px Archivo, sans-serif; letter-spacing: .2em; padding: 3px 8px; border-radius: 3px; transform: skewX(-14deg); }
+  .w2 span { display: inline-block; transform: skewX(14deg); }
+  header.cover h1 { font-size: clamp(30px, 5vw, 44px); margin-top: 26px; }
+  header.cover p { max-width: 62ch; color: rgba(255,255,255,0.85); margin: 12px 0 0; }
+  .meta { font-size: 13px; color: rgba(255,255,255,0.65) !important; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .toc a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); border-radius: 99px; padding: 6px 12px; }
+  .toc a:hover { border-color: var(--lime); color: var(--lime); }
+
+  section { padding: 40px 0 8px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--turf-2); }
+  section h2 { font-size: clamp(24px, 3.6vw, 32px); margin: 6px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 66ch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .glance { border-top: 4px solid var(--c); }
+  .glance b { display: block; font: 900 20px Archivo, sans-serif; color: var(--c); margin-bottom: 4px; }
+  .glance ul { margin: 6px 0 0; padding-left: 18px; color: #2e3a3f; font-size: 14.5px; }
+
+  .note { background: #fffbea; border: 1px dashed #c9a400; border-radius: 12px; padding: 14px 16px; font-size: 14.5px; margin-bottom: 14px; }
+  .note b { color: #6b5400; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.steps > li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 16px 64px; position: relative; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 50%; background: var(--turf); color: #fff; font: 800 15px Archivo, sans-serif; display: grid; place-items: center; }
+  ol.steps > li.done { border-color: #a8d5b5; background: #f3faf5; }
+  ol.steps > li.done::before { content: "\2713"; background: var(--turf-2); }
+  .st { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .st h3 { font-size: 17px; margin: 4px 0 4px; }
+  .who { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 99px; padding: 3px 9px; background: var(--paper); color: var(--muted); white-space: nowrap; }
+  .who.shon { background: #fff1e8; color: #b2500f; }
+  .who.pl { background: #e8eefb; color: var(--blue); }
+  .who.both { background: #e3f2e7; color: var(--turf); }
+  ol.steps ul { margin: 6px 0 0; padding-left: 18px; color: #2e3a3f; font-size: 14.5px; }
+  ol.steps li li { margin-bottom: 3px; }
+  .check { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; }
+  .check input { width: 18px; height: 18px; accent-color: var(--turf-2); }
+  .ok { display: block; margin-top: 8px; font-size: 13.5px; color: var(--turf); }
+  .ok::before { content: "Check: "; font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; }
+  .tablecard { padding: 6px 12px; overflow-x: auto; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef2ee; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 8px; background: #e3f2e7; color: var(--turf); white-space: nowrap; }
+  .pill.warn { background: #fff1e8; color: #b2500f; }
+
+  footer { margin-top: 40px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .printbtn { font: 600 14px Inter, sans-serif; background: var(--turf); color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; margin-top: 22px; }
+  .printbtn:hover { background: var(--turf-dark); }
+
+  @media (max-width: 760px) {
+    .grid3 { grid-template-columns: 1fr; }
+    ol.steps > li { padding-left: 56px; }
+    .st { flex-direction: column; gap: 4px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    header.cover { background: #fff; color: var(--ink); padding: 0 0 10px; border-bottom: 2px solid var(--ink); }
+    header.cover p { color: var(--muted); }
+    .meta { color: var(--muted) !important; }
+    .toc, .printbtn { display: none; }
+    section { padding-top: 18px; break-inside: auto; }
+    .card, ol.steps > li { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="brandrow">
+      <img src="assets/mis-mark.svg" alt="">
+      <div><div class="w1">MARIETTA</div><div class="w2"><span>INDOOR SPORTS</span></div></div>
+    </div>
+    <h1>Your new website: handover and care guide</h1>
+    <p>Everything you need to own the site, keep it current and know who to call. Most of it runs itself: league games, scores, standings and suspensions come straight from EZLeagues.</p>
+    <p class="meta">Prepared by ProcessLayer for Marietta Indoor Sports. Version 1, October 2026.</p>
+    <nav class="toc" aria-label="Contents">
+      <a href="#glance">At a glance</a>
+      <a href="#handoff">Part 1: Handoff day</a>
+      <a href="#care">Part 2: Keeping it current</a>
+      <a href="#edit">Part 3: Making a change</a>
+      <a href="#check">Part 4: Monthly check</a>
+      <a href="#fix">Part 5: If something looks wrong</a>
+      <a href="#accounts">Part 6: Accounts</a>
+    </nav>
+    <button class="printbtn" type="button" onclick="window.print()">Print or save as PDF</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="glance">
+    <div class="eyebrow">At a glance</div>
+    <h2>What runs itself, what you do, what it costs</h2>
+    <div class="grid3">
+      <div class="card glance" style="--c:var(--turf-2)">
+        <b>Runs itself</b>
+        <ul>
+          <li>This week's games and game times</li>
+          <li>Scores, standings, suspensions</li>
+          <li>Live score strip at the top</li>
+          <li>Next season's sign-up buttons</li>
+          <li>"Open now" badge from your hours</li>
+          <li>Copyright year</li>
+        </ul>
+      </div>
+      <div class="card glance" style="--c:var(--orange)">
+        <b>You update</b>
+        <ul>
+          <li>Champions after each final</li>
+          <li>Youth winter dates each fall</li>
+          <li>Prices and party packages, when they change</li>
+          <li>Hours, when they change</li>
+          <li>Facebook rating, every few months</li>
+        </ul>
+      </div>
+      <div class="card glance" style="--c:var(--blue)">
+        <b>Costs</b>
+        <ul>
+          <li>Hosting: $0 (Cloudflare free plan)</li>
+          <li>Code storage: $0 (GitHub free plan)</li>
+          <li>Domain: same renewal you pay today</li>
+          <li>EZFacility: unchanged, nothing new to buy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><b>Nothing changes for your staff.</b> They keep entering schedules, scores and cards in EZLeagues, and bookings and registrations stay in EZFacility. The website reads EZLeagues about every 30 minutes on game nights (every 3 hours otherwise) and updates on its own.</div>
+  </section>
+
+  <section id="handoff">
+    <div class="eyebrow">Part 1</div>
+    <h2>Handoff day</h2>
+    <p class="sub">About 2 hours, done together. You end the day owning every account, with the site live on mariettaindoorsports.com. Tick each step as you go; the ticks are saved on this computer.</p>
+    <ol class="steps" data-list="handoff">
+      <li>
+        <div class="st"><h3>Answer the open questions</h3><span class="who both">Together, before the day</span></div>
+        <ul>
+          <li>The 8 questions in the yellow "switching it on" box at the bottom of the preview (deposit, field size, phone number, youth dates and the rest).</li>
+          <li>Send photos of the field, the cages and a party, and OK the refreshed logo.</li>
+        </ul>
+        <span class="ok">every price and date on the preview matches what you confirmed.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Create your accounts</h3><span class="who shon">You</span></div>
+        <ul>
+          <li>Create a free <b>Cloudflare</b> account (hosts the site) and a free <b>GitHub</b> account (stores the site's files), both with your business email.</li>
+          <li>Turn on two-step sign-in for both. Save the recovery codes somewhere safe, such as a password manager or a printed copy in the office safe.</li>
+        </ul>
+        <span class="ok">you can sign in to both on your own phone.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Find your domain login</h3><span class="who shon">You</span></div>
+        <ul>
+          <li>Find where mariettaindoorsports.com is registered and make sure you can sign in. Turn on auto-renew with a current card.</li>
+          <li>Together we write down every current setting for the domain, especially the email ones, so mail@mariettaindoorsports.com keeps working.</li>
+        </ul>
+        <span class="ok">a copy of every domain setting is saved before anything changes.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Move the site's files into your GitHub</h3><span class="who pl">ProcessLayer</span></div>
+        <ul>
+          <li>ProcessLayer transfers the site's file folder (the "repository") to your GitHub account. You become the owner.</li>
+          <li>If you choose ongoing care, ProcessLayer stays on as a helper you can remove at any time.</li>
+        </ul>
+        <span class="ok">your GitHub shows the repository with you as owner.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Put the site on Cloudflare</h3><span class="who both">Together</span></div>
+        <ul>
+          <li>In your Cloudflare account, connect the GitHub repository. Cloudflare publishes the site at a temporary address ending in <code>pages.dev</code>.</li>
+          <li>From now on, any change saved in GitHub goes live in about a minute.</li>
+        </ul>
+        <span class="ok">the temporary address opens the site on your phone.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Turn on the automatic league updates and party requests</h3><span class="who pl">ProcessLayer</span></div>
+        <ul>
+          <li>Switch on the scheduled league sync in your Cloudflare account.</li>
+          <li>Set the email (and text number, if you want one) where party requests arrive.</li>
+          <li>Switch on the alert that emails us if the league sync fails twice in a row.</li>
+        </ul>
+        <span class="ok">a test party request arrives where you chose, and the league "Updated" time moves within 30 minutes.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Approve the preview</h3><span class="who shon">You</span></div>
+        <ul>
+          <li>Click through every section on your phone: book the field, a league sign-up, the party form, call, directions.</li>
+          <li>Say yes, or list what to fix first.</li>
+        </ul>
+        <span class="ok">you are happy with what customers will see.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Switch the domain</h3><span class="who both">Together</span></div>
+        <ul>
+          <li>Point mariettaindoorsports.com at the new site. Email settings stay exactly as they were.</li>
+          <li>Turn on redirects, so old addresses (for example <code>/adult-soccer</code>, <code>/partiescorporate-events</code>) land on the right section instead of an error.</li>
+        </ul>
+        <span class="ok">the site loads on your phone with Wi-Fi off, and a test email to mail@mariettaindoorsports.com arrives.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Update your listings</h3><span class="who shon">You</span></div>
+        <ul>
+          <li>Make sure the website link on your Google Business Profile and Facebook page points to mariettaindoorsports.com.</li>
+          <li>Unpublish the old Google Site, but keep it saved for 30 days as a backup.</li>
+        </ul>
+        <span class="ok">searching "Marietta Indoor Sports" on Google shows the new site within a few days.</span>
+      </li>
+      <li>
+        <div class="st"><h3>Sign off</h3><span class="who both">Together</span></div>
+        <ul>
+          <li>Fill in the accounts table in Part 6 and keep this guide with your business papers.</li>
+          <li>Choose: run it yourself with this guide, or have ProcessLayer handle updates for a monthly care fee.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="care">
+    <div class="eyebrow">Part 2</div>
+    <h2>Keeping it current</h2>
+    <p class="sub">The site never goes stale on league info. These are the only things that need a person, and when.</p>
+    <div class="card tablecard">
+      <table>
+        <thead><tr><th>When</th><th>What to do</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>Every game night</td><td>Nothing. Keep entering scores and cards in EZLeagues as usual. Wrong game time? Fix it in EZLeagues, not on the website.</td><td><span class="pill">0 min</span></td></tr>
+          <tr><td>After each season's finals</td><td>Update the champions for each league (Part 3, "Champions"). If you promise winners a team photo on the site, add it then.</td><td><span class="pill">10 min</span></td></tr>
+          <tr><td>Every fall, by early November</td><td>Youth winter leagues: start dates, sign-up deadline, game times, last winter's champions and runners-up, and the online sign-up links once they exist.</td><td><span class="pill">20 min</span></td></tr>
+          <tr><td>When a new sign-up form is made in EZFacility</td><td>If your staff create a new online registration form for a league (a new link), send it to whoever maintains the site. Reusing the same form needs nothing.</td><td><span class="pill">5 min</span></td></tr>
+          <tr><td>When prices change</td><td>Field and tunnel rates, party packages and deposits, add-ons, league fees.</td><td><span class="pill">10 min</span></td></tr>
+          <tr><td>When hours change</td><td>Change them in all three places listed in Part 3, "Hours".</td><td><span class="pill">5 min</span></td></tr>
+          <tr><td>Every 3 months</td><td>Update the Facebook rating line ("88% recommend us from 321 reviews") to match your page.</td><td><span class="pill">2 min</span></td></tr>
+          <tr><td>Once a year</td><td>Confirm the domain is set to auto-renew with a current card. Review the rules section for changes.</td><td><span class="pill">10 min</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="edit">
+    <div class="eyebrow">Part 3</div>
+    <h2>Making a change, step by step</h2>
+    <p class="sub">All edits happen in your browser on github.com. No software to install. If an edit goes wrong, you can undo it in one click (step 7).</p>
+    <ol class="steps" data-list="edit">
+      <li><div class="st"><h3>Sign in to github.com and open the site's repository</h3></div></li>
+      <li><div class="st"><h3>Click <code>index.html</code>, then the pencil icon (Edit this file)</h3></div><ul><li>League sign-up links are the one exception: they live in <code>tools/sync-ezleagues.mjs</code>.</li></ul></li>
+      <li><div class="st"><h3>Press Ctrl+F (Cmd+F on a Mac) and search for the text in the "Search for" column below</h3></div></li>
+      <li><div class="st"><h3>Change only the words or numbers</h3></div><ul><li>Leave the symbols around them alone: <code>&lt; &gt; ' " , { }</code>. Change <code>price: 500</code> to <code>price: 525</code>, not anything else on the line.</li></ul></li>
+      <li><div class="st"><h3>Click "Commit changes"</h3></div><ul><li>In the box, write what you changed, for example "Pro party package now $525". Then confirm.</li></ul></li>
+      <li><div class="st"><h3>Wait about a minute, then check the live site on your phone</h3></div><ul><li>Pull down to refresh. The change should show.</li></ul></li>
+      <li><div class="st"><h3>Something broke? Undo it</h3></div><ul><li>In Cloudflare, open the site, then Deployments. On the previous version, choose "Rollback". The site is back the way it was within a minute. Then try the edit again or ask for help.</li></ul></li>
+    </ol>
+
+    <h3 style="margin:22px 0 10px;font-size:19px">Where each thing lives</h3>
+    <div class="card tablecard">
+      <table>
+        <thead><tr><th>What</th><th>Search for</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Champions</td><td><code>const CHAMPS</code></td><td>One line per league: season, team name, and a link to the playoff page on EZLeagues.</td></tr>
+          <tr><td>Party packages and deposits</td><td><code>const PACKAGES</code></td><td>Price, number of kids, field time, pizzas, drinks, deposit. The price list, form and estimate all update from this one list.</td></tr>
+          <tr><td>Extra child price</td><td><code>EXTRA_KID</code></td><td>Currently 15.</td></tr>
+          <tr><td>Party add-ons</td><td><code>Add-ons</code></td><td>The table under "Every package includes".</td></tr>
+          <tr><td>Field and tunnel prices</td><td><code>per hour</code></td><td>Rentals section, plus "$150 per hour" on the top "Book the field" button.</td></tr>
+          <tr><td>Adult league fees</td><td><code>How adult leagues work</code></td><td>The $900 / $180 tiles and the rules list under them.</td></tr>
+          <tr><td>Youth leagues</td><td><code>id="youthLeagues"</code></td><td>One card per age group: day, game times, champions. The dates banner is just above it.</td></tr>
+          <tr><td>Hours</td><td><code>4 pm to 11 pm</code> and <code>const hours</code></td><td>Three places: the Visit card, the footer, and the open/closed badge (24-hour clock, for example <code>[16, 23]</code> means 4 pm to 11 pm).</td></tr>
+          <tr><td>Phone number</td><td><code>770-419-1125</code></td><td>Appears many times. Use the editor's find-and-replace to change every one.</td></tr>
+          <tr><td>Facebook rating</td><td><code>88% recommend</code></td><td>Percentage and review count.</td></tr>
+          <tr><td>Rules</td><td><code>id="rules"</code></td><td>Eight sections, each a plain list.</td></tr>
+          <tr><td>League sign-up links</td><td><code>const SIGNUP</code> in <code>tools/sync-ezleagues.mjs</code></td><td>The number at the end of each EZFacility registration link (GroupID), one per league.</td></tr>
+          <tr><td>Where party requests go</td><td>Cloudflare settings</td><td>Set on handoff day. Change it in Cloudflare, not in the files.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="check">
+    <div class="eyebrow">Part 4</div>
+    <h2>Monthly 5-minute check</h2>
+    <p class="sub">Best on a game night. Open the site on your phone and tick these off.</p>
+    <ol class="steps" data-list="monthly">
+      <li><div class="st"><h3>Leagues says "Updated" with today's date</h3></div><ul><li>On a game night it should be within the last 30 minutes.</li></ul></li>
+      <li><div class="st"><h3>This week's games match EZLeagues</h3></div><ul><li>Spot-check one night's game times against your league system.</li></ul></li>
+      <li><div class="st"><h3>The score strip under the opening screen is moving</h3></div></li>
+      <li><div class="st"><h3>Send yourself a test party request</h3></div><ul><li>Confirm it arrives where you expect.</li></ul></li>
+      <li><div class="st"><h3>Tap "Book the field" and one "Sign up" button</h3></div><ul><li>Both should open EZFacility.</li></ul></li>
+      <li><div class="st"><h3>Prices and hours on the page are still right</h3></div></li>
+    </ol>
+  </section>
+
+  <section id="fix">
+    <div class="eyebrow">Part 5</div>
+    <h2>If something looks wrong</h2>
+    <div class="card tablecard">
+      <table>
+        <thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>A game time or score is wrong</td><td>It is wrong in EZLeagues</td><td>Fix it in EZLeagues. The site catches up within 30 minutes on game nights.</td></tr>
+          <tr><td>A score shows "Score coming" long after the game</td><td>The score was not entered in EZLeagues yet</td><td>Enter it in EZLeagues.</td></tr>
+          <tr><td>The "Updated" time is more than a day old</td><td>The league sync stopped, usually because EZLeagues changed its pages</td><td>The site keeps showing the last good data, so customers see no error. An alert has already gone out; contact ProcessLayer. The fix is a small update to the sync.</td></tr>
+          <tr><td>Leagues says "League data is not available"</td><td>The data file is missing</td><td>Contact ProcessLayer.</td></tr>
+          <tr><td>No "Sign up" button for next season</td><td>Next season is not set up in EZLeagues yet, or it uses a new registration link</td><td>Set up the season in EZLeagues, or send the new link (Part 2).</td></tr>
+          <tr><td>Party requests stopped arriving</td><td>Spam folder, or the destination email changed</td><td>Check spam, send a test request, check the setting in Cloudflare.</td></tr>
+          <tr><td>The page looks broken right after an edit</td><td>A symbol was deleted by mistake</td><td>Roll back in Cloudflare (Part 3, step 7).</td></tr>
+          <tr><td>The site does not load at all</td><td>Domain renewal lapsed, or a wider internet outage</td><td>Check your domain account for an expired renewal, and check cloudflarestatus.com.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="accounts">
+    <div class="eyebrow">Part 6</div>
+    <h2>Accounts: who owns what</h2>
+    <p class="sub">You own all of these. Fill in the last column on handoff day. Never write passwords here; keep them in a password manager.</p>
+    <div class="card tablecard">
+      <table>
+        <thead><tr><th>Account</th><th>What it does</th><th>Owner</th><th>Login email and 2-step on?</th></tr></thead>
+        <tbody>
+          <tr><td>Domain registrar</td><td>Owns mariettaindoorsports.com and its email settings</td><td>You</td><td>&nbsp;</td></tr>
+          <tr><td>Cloudflare</td><td>Hosts the site, runs the league sync, sends party requests</td><td>You</td><td>&nbsp;</td></tr>
+          <tr><td>GitHub</td><td>Stores the site's files and history; where edits are made</td><td>You (ProcessLayer as helper, removable)</td><td>&nbsp;</td></tr>
+          <tr><td>EZFacility and EZLeagues</td><td>Bookings, registration, schedules, scores (unchanged)</td><td>You</td><td>&nbsp;</td></tr>
+          <tr><td>Google Business Profile</td><td>Your Google listing and its website link</td><td>You</td><td>&nbsp;</td></tr>
+          <tr><td>Facebook page</td><td>Your page and its website link</td><td>You</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Getting help.</b> Run it yourself with this guide, or have ProcessLayer handle updates, season changes and the league sync for a monthly care fee. Either way, you own the accounts and the content. The league sync tool is ProcessLayer's and is licensed to you for this site, as set out in our agreement.</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Marietta Indoor Sports, 316-B Cobb Pkwy, Marietta, GA 30060</span>
+    <span>Guide prepared by ProcessLayer</span>
+  </div>
+</footer>
+
+<script>
+  // Tick a step to mark it done. Ticks are kept in this browser only.
+  document.querySelectorAll('ol.steps').forEach((list) => {
+    const key = 'mis-guide-' + list.dataset.list;
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { saved = []; }
+    [...list.children].forEach((li, i) => {
+      const label = document.createElement('label');
+      label.className = 'check';
+      label.innerHTML = '<input type="checkbox"> Done';
+      const box = label.querySelector('input');
+      box.checked = saved.includes(i);
+      li.classList.toggle('done', box.checked);
+      box.addEventListener('change', () => {
+        li.classList.toggle('done', box.checked);
+        const now = [...list.children].map((x, k) => (x.classList.contains('done') ? k : -1)).filter((k) => k >= 0);
+        try { localStorage.setItem(key, JSON.stringify(now)); } catch (e) { /* private mode: ticks just are not saved */ }
+      });
+      li.appendChild(label);
+    });
+  });
+</script>
+</body>
+</html>

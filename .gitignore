@@ -1,0 +1,6 @@
+.DS_Store
+*.bak*
+node_modules/
+.env
+.env.*
+IMPLEMENTATION_PLAN.md
