@@ -187,8 +187,6 @@
   .cardlist div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .cardlist button { background: none; border: 0; color: var(--bad); font-weight: 600; cursor: pointer; text-decoration: underline; font-size: 13px; }
 
-  .powered { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
-  .powered b { color: var(--ink); }
 
   .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 50; width: max-content; max-width: calc(100% - 32px); }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -384,7 +382,6 @@
     </div>
   </section>
 
-  <p class="powered">League features <b>powered by League+</b></p>
 </main>
 
 <div class="toast" id="toast" role="status"></div>
@@ -594,7 +591,7 @@
   }
   function icsText(games, calName) {
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ProcessLayer//League Hub Sample//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + calName,
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MIS//League Hub Sample//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + calName,
       'BEGIN:VTIMEZONE', 'TZID:America/New_York',
       'BEGIN:DAYLIGHT', 'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0400', 'TZNAME:EDT', 'DTSTART:19700308T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'END:DAYLIGHT',
       'BEGIN:STANDARD', 'TZOFFSETFROM:-0400', 'TZOFFSETTO:-0500', 'TZNAME:EST', 'DTSTART:19701101T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'END:STANDARD',
