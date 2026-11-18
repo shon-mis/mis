@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copyright (c) 2026 Hussein Elsayed. All rights reserved.
-# main and develop only change through pull requests (7e git standard).
+# main and develop only change through pull requests.
 branch=$(git symbolic-ref --short HEAD 2>/dev/null)
 case "$branch" in
   main|develop)
